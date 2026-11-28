@@ -2,9 +2,9 @@ import { defineStore } from "pinia";
 import { ref } from "vue";
 
 export const useWalletStore = defineStore("wallet", () => {
-  const balance = ref(0);
+  const balance = ref<number>(0);
 
-  function getUserWalletKey() {
+  function getUserWalletKey(): string | null {
     const currentUser = JSON.parse(localStorage.getItem("currentUser") || "null");
 
     if (!currentUser) {
@@ -32,15 +32,15 @@ export const useWalletStore = defineStore("wallet", () => {
       return;
     }
 
-    localStorage.setItem(key, balance.value);
+    localStorage.setItem(key, String(balance.value));
   }
 
-  function increaseBalance(amount) {
+  function increaseBalance(amount: number) {
     balance.value += amount;
     saveWallet();
   }
 
-  function decreaseBalance(amount) {
+  function decreaseBalance(amount: number): boolean {
     if (amount > balance.value) {
       return false;
     }
