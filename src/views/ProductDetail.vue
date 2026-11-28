@@ -166,9 +166,9 @@
 <script setup>
 import { computed, ref } from "vue";
 import { useRoute } from "vue-router";
-import products from "../data/products.js";
+import products from "../data/products";
 import Footer from "@/components/Footer.vue";
-import { useCartStore } from "@/store/cartStore.js";
+import { useCartStore } from "@/store/cartStore";
 import { useFavoritesStore } from "@/store/favoritesStore.js";
 import { useUserStore } from "@/store/userStore.js";
 

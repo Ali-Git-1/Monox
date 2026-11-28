@@ -365,7 +365,7 @@
 <script setup>
 import { ref, computed, onMounted, onBeforeUnmount } from "vue";
 import { useRoute, useRouter } from "vue-router";
-import products from "../data/products.js";
+import products from "../data/products";
 import Footer from "@/components/Footer.vue";
 import { useFavoritesStore } from "@/store/favoritesStore.js";
 import { useUserStore } from "@/store/userStore.js";
