@@ -1,10 +1,20 @@
 import { defineStore } from "pinia";
 import { ref } from "vue";
+import type { CartItem } from "@/store/cartStore";
+
+export interface Order {
+  id: number;
+  items: CartItem[];
+  totalPrice: number;
+  date: string;
+  status: string;
+  statusStep: number;
+}
 
 export const useOrdersStore = defineStore("orders", () => {
-  const orders = ref([]);
+  const orders = ref<Order[]>([]);
 
-  function getUserOrdersKey() {
+  function getUserOrdersKey(): string | null {
     const currentUser = JSON.parse(localStorage.getItem("currentUser") || "null");
 
     if (!currentUser) {
@@ -35,8 +45,8 @@ export const useOrdersStore = defineStore("orders", () => {
     localStorage.setItem(key, JSON.stringify(orders.value));
   }
 
-  function addOrder(cartItems, totalPrice) {
-    const newOrder = {
+  function addOrder(cartItems: CartItem[], totalPrice: number) {
+    const newOrder: Order = {
       id: Date.now(),
       items: JSON.parse(JSON.stringify(cartItems)),
       totalPrice,
