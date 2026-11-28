@@ -170,7 +170,7 @@ import products from "../data/products";
 import Footer from "@/components/Footer.vue";
 import { useCartStore } from "@/store/cartStore";
 import { useFavoritesStore } from "@/store/favoritesStore.js";
-import { useUserStore } from "@/store/userStore.js";
+import { useUserStore } from "@/store/userStore";
 
 const route = useRoute();
 

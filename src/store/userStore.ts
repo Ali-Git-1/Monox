@@ -1,10 +1,15 @@
 import { defineStore } from "pinia";
 import { ref } from "vue";
 
-export const useUserStore = defineStore("user", () => {
-  const currentUser = ref(JSON.parse(localStorage.getItem("currentUser") || "null"));
+export interface User {
+  id: number | string;
+  [key: string]: unknown;
+}
 
-  function login(user) {
+export const useUserStore = defineStore("user", () => {
+  const currentUser = ref<User | null>(JSON.parse(localStorage.getItem("currentUser") || "null"));
+
+  function login(user: User) {
     currentUser.value = user;
 
     localStorage.setItem("currentUser", JSON.stringify(user));
@@ -16,7 +21,7 @@ export const useUserStore = defineStore("user", () => {
     localStorage.removeItem("currentUser");
   }
 
-  function isLoggedIn() {
+  function isLoggedIn(): boolean {
     return currentUser.value !== null;
   }
 
