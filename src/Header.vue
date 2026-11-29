@@ -55,7 +55,7 @@
           <i class="bi bi-person"></i>
 
           <span>
-            {{ userStore.currentUser.username }}
+            {{ userStore.currentUser?.username }}
           </span>
         </router-link>
       </div>
@@ -324,7 +324,7 @@
   </nav>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { ref, computed } from "vue";
 import { useRouter } from "vue-router";
 

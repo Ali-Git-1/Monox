@@ -1,6 +1,7 @@
-<script setup>
+<script setup lang="ts">
 import { ref } from "vue";
 import { useRouter } from "vue-router";
+import type { User } from "@/store/userStore";
 
 const username = ref("");
 const mobile = ref("");
@@ -45,7 +46,7 @@ function handleSignup() {
   }
 
   // دریافت کاربران قبلی
-  const users = JSON.parse(localStorage.getItem("users") || "[]");
+  const users: User[] = JSON.parse(localStorage.getItem("users") || "[]");
 
   // بررسی تکراری نبودن نام کاربری
   const existingUsername = users.find((user) => user.username === username.value);
