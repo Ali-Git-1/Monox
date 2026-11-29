@@ -1,30 +1,24 @@
-import Fastify from "fastify";
-import { products } from "./data/products";
+import express from "express";
+import helmet from "helmet";
+import cors from "cors";
+import { env } from "./config/env.js";
+import { connectDB } from "./config/db.js";
 
-const app = Fastify({ logger: true });
+const app = express();
 
-app.get("/api/health", async () => {
-  return { ok: true, time: new Date().toISOString() };
+app.use(helmet());
+app.use(cors({ origin: env.CLIENT_ORIGIN }));
+app.use(express.json({ limit: "10kb" }));
+
+app.get("/api/health", (_req, res) => {
+  res.json({ ok: true });
 });
 
-app.get("/api/products", async () => {
-  return products;
-});
-
-app.get("/api/products/:id", async (req, reply) => {
-  const { id } = req.params as { id: string };
-  const product = products.find((p) => String(p.id) === id);
-
-  if (!product) {
-    return reply.status(404).send({ message: "Product not found" });
-  }
-
-  return product;
-});
-
-try {
-  await app.listen({ port: 3000, host: "0.0.0.0" });
-} catch (err) {
-  app.log.error(err);
-  process.exit(1);
+async function start() {
+  await connectDB();
+  app.listen(env.PORT, () => {
+    console.log(`Server on http://localhost:${env.PORT}`);
+  });
 }
+
+start();
