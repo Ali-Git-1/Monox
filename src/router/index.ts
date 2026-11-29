@@ -10,7 +10,6 @@ import CartPage from "@/views/CartPage.vue";
 import FavoritesPage from "@/views/FavoritesPage.vue";
 import OrdersPage from "@/views/OrdersPage.vue";
 
-// این بخش به TypeScript می‌گه meta.title و meta.requiresAuth چی هستن
 declare module "vue-router" {
   interface RouteMeta {
     title?: string;

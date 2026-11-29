@@ -1,27 +1,21 @@
-<script setup>
+<script setup lang="ts">
 import { ref, onMounted, onUnmounted } from "vue";
 
-// وارد کردن عکس‌ها
 import slide1 from "../assets/images/slide1.jpg";
 import slide2 from "../assets/images/slide2.jpg";
 import slide3 from "../assets/images/slide3.jpg";
 import slide4 from "../assets/images/slide4.jpg";
 import slide5 from "../assets/images/slide5.jpg";
 
-// لیست عکس‌های اسلایدر
-const slides = [slide1, slide2, slide3, slide4, slide5];
+const slides: string[] = [slide1, slide2, slide3, slide4, slide5];
 
-// شماره اسلاید فعلی
-const current = ref(0);
+const current = ref<number>(0);
 
-// مختصات لمس / درگ
-const startX = ref(0);
-const endX = ref(0);
+const startX = ref<number>(0);
+const endX = ref<number>(0);
 
-// وضعیت درگ موس
-const isDragging = ref(false);
+const isDragging = ref<boolean>(false);
 
-// اسلاید بعدی
 function nextSlide() {
   current.value++;
 
@@ -30,7 +24,6 @@ function nextSlide() {
   }
 }
 
-// اسلاید قبلی
 function previousSlide() {
   current.value--;
 
@@ -39,38 +32,32 @@ function previousSlide() {
   }
 }
 
-// رفتن به اسلاید مشخص
-function goToSlide(index) {
+function goToSlide(index: number) {
   current.value = index;
 }
 
-// شروع لمس موبایل
-function handleTouchStart(e) {
+function handleTouchStart(e: TouchEvent) {
   startX.value = e.touches[0].clientX;
 }
 
-// پایان لمس موبایل
-function handleTouchEnd(e) {
+function handleTouchEnd(e: TouchEvent) {
   endX.value = e.changedTouches[0].clientX;
 
   handleSwipe();
 }
 
-// شروع درگ با موس
-function handleMouseDown(e) {
+function handleMouseDown(e: MouseEvent) {
   isDragging.value = true;
 
   startX.value = e.clientX;
 }
 
-// حرکت موس
-function handleMouseMove(e) {
+function handleMouseMove(e: MouseEvent) {
   if (!isDragging.value) return;
 
   endX.value = e.clientX;
 }
 
-// رها کردن موس
 function handleMouseUp() {
   if (!isDragging.value) return;
 
@@ -79,12 +66,10 @@ function handleMouseUp() {
   handleSwipe();
 }
 
-// خارج شدن موس از اسلایدر
 function handleMouseLeave() {
   isDragging.value = false;
 }
 
-// تشخیص جهت حرکت
 function handleSwipe() {
   const diff = startX.value - endX.value;
 
@@ -95,16 +80,14 @@ function handleSwipe() {
   }
 }
 
-// تایمر اتوماتیک
-let sliderInterval;
+let sliderInterval: number | undefined;
 
 onMounted(() => {
-  sliderInterval = setInterval(() => {
+  sliderInterval = window.setInterval(() => {
     nextSlide();
   }, 5000);
 });
 
-// پاک کردن تایمر
 onUnmounted(() => {
   clearInterval(sliderInterval);
 });
