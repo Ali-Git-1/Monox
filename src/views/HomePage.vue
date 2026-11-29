@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import Categories from "@/components/Categories.vue";
 import Features from "@/components/Features.vue";
 import Footer from "@/components/Footer.vue";
