@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import { useCartStore } from "@/store/cartStore";
 import { useUserStore } from "../store/userStore";
 import { useRouter } from "vue-router";
@@ -38,18 +38,15 @@ function handleIncreaseWallet() {
 <template>
   <div class="account-page">
     <div class="container py-5">
-      <!-- Header حساب -->
       <div class="account-header mb-5">
-        <h1 class="fw-bold">سلام {{ userStore.currentUser.username }}! 👋</h1>
+        <h1 class="fw-bold">سلام {{ userStore.currentUser?.username }}! 👋</h1>
 
         <p class="text-secondary mb-0">
-          {{ userStore.currentUser.mobile }}
+          {{ userStore.currentUser?.mobile }}
         </p>
       </div>
 
-      <!-- کارت‌های اصلی -->
       <div class="row g-4 mb-4">
-        <!-- سفارش‌ها -->
         <div class="col-12 col-md-6">
           <router-link to="/orders" class="account-card text-decoration-none text-dark">
             <div class="card-icon">
@@ -64,7 +61,6 @@ function handleIncreaseWallet() {
           </router-link>
         </div>
 
-        <!-- علاقه‌مندی‌ها -->
         <div class="col-12 col-md-6">
           <router-link to="/favorites" class="account-card text-decoration-none text-dark">
             <div class="card-icon">
@@ -82,7 +78,6 @@ function handleIncreaseWallet() {
           </router-link>
         </div>
       </div>
-      <!-- سبد خرید -->
       <div class="col-12 col-md-6">
         <router-link to="/cart" class="account-card text-decoration-none text-dark">
           <div class="card-icon">
@@ -100,7 +95,6 @@ function handleIncreaseWallet() {
         </router-link>
       </div>
 
-      <!-- کیف پول -->
       <div class="wallet-card mb-4">
         <div class="wallet-icon">
           <i class="bi bi-wallet2"></i>
@@ -117,7 +111,6 @@ function handleIncreaseWallet() {
         </div>
       </div>
 
-      <!-- اطلاعات حساب -->
       <div class="account-info-card">
         <h4 class="fw-bold mb-4">
           <i class="bi bi-person-circle me-2"></i>
@@ -127,26 +120,25 @@ function handleIncreaseWallet() {
         <div class="info-row">
           <span>نام کاربری</span>
           <strong>
-            {{ userStore.currentUser.username }}
+            {{ userStore.currentUser?.username }}
           </strong>
         </div>
 
         <div class="info-row">
           <span>شماره موبایل</span>
           <strong>
-            {{ userStore.currentUser.mobile }}
+            {{ userStore.currentUser?.mobile }}
           </strong>
         </div>
 
         <div class="info-row">
           <span>ایمیل</span>
           <strong>
-            {{ userStore.currentUser.email }}
+            {{ userStore.currentUser?.email }}
           </strong>
         </div>
       </div>
 
-      <!-- خروج -->
       <div class="logout-section mt-4">
         <button class="btn btn-outline-danger" @click="handleLogout">
           <i class="bi bi-box-arrow-right me-2"></i>
