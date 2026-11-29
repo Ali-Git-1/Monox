@@ -367,7 +367,7 @@ import { ref, computed, onMounted, onBeforeUnmount } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import products from "../data/products";
 import Footer from "@/components/Footer.vue";
-import { useFavoritesStore } from "@/store/favoritesStore.js";
+import { useFavoritesStore } from "@/store/favoritesStore";
 import { useUserStore } from "@/store/userStore";
 
 const favoritesStore = useFavoritesStore();

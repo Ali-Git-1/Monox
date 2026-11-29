@@ -1,10 +1,11 @@
 import { defineStore } from "pinia";
 import { ref } from "vue";
+import type { Product } from "@/types/product";
 
 export const useFavoritesStore = defineStore("favorites", () => {
-  const favorites = ref([]);
+  const favorites = ref<Product[]>([]);
 
-  function getUserFavoritesKey() {
+  function getUserFavoritesKey(): string {
     const currentUser = JSON.parse(localStorage.getItem("currentUser") || "null");
 
     if (!currentUser) {
@@ -17,25 +18,16 @@ export const useFavoritesStore = defineStore("favorites", () => {
   function loadFavorites() {
     const key = getUserFavoritesKey();
 
-    if (!key) {
-      favorites.value = [];
-      return;
-    }
-
     favorites.value = JSON.parse(localStorage.getItem(key) || "[]");
   }
 
   function saveFavorites() {
     const key = getUserFavoritesKey();
 
-    if (!key) {
-      return;
-    }
-
     localStorage.setItem(key, JSON.stringify(favorites.value));
   }
 
-  function toggleFavorite(product) {
+  function toggleFavorite(product: Product) {
     const index = favorites.value.findIndex((item) => item.id === product.id);
 
     if (index === -1) {
@@ -47,7 +39,7 @@ export const useFavoritesStore = defineStore("favorites", () => {
     saveFavorites();
   }
 
-  function isFavorite(productId) {
+  function isFavorite(productId: Product["id"]): boolean {
     return favorites.value.some((item) => item.id === productId);
   }
 
