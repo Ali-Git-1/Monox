@@ -6,7 +6,6 @@
 
   <section class="features container-fluid px-3 px-md-4">
     <div class="row g-3">
-      <!-- ارسال رایگان -->
       <div class="col-12 col-sm-6 col-lg">
         <div class="feature-box h-100">
           <i class="bi bi-truck"></i>
@@ -18,7 +17,6 @@
         </div>
       </div>
 
-      <!-- تضمین اصالت -->
       <div class="col-12 col-sm-6 col-lg">
         <div class="feature-box h-100">
           <i class="bi bi-patch-check"></i>
@@ -30,7 +28,6 @@
         </div>
       </div>
 
-      <!-- بازگشت وجه -->
       <div class="col-12 col-sm-6 col-lg">
         <div class="feature-box h-100">
           <i class="bi bi-arrow-return-left"></i>
@@ -42,7 +39,6 @@
         </div>
       </div>
 
-      <!-- پشتیبانی -->
       <div class="col-12 col-sm-6 col-lg">
         <div class="feature-box h-100">
           <i class="bi bi-headset"></i>
@@ -54,7 +50,6 @@
         </div>
       </div>
 
-      <!-- تضمین قیمت -->
       <div class="col-12 col-sm-6 col-lg">
         <div class="feature-box h-100">
           <i class="bi bi-credit-card"></i>
@@ -69,7 +64,7 @@
   </section>
 </template>
 
-<script setup></script>
+<script setup lang="ts"></script>
 
 <style scoped>
 .section-title {
@@ -84,8 +79,6 @@
 .section-title p {
   color: gray;
 }
-
-/* Features */
 
 .features {
   margin: 50px auto;
@@ -139,10 +132,6 @@
   transform: rotate(8deg) scale(1.15);
 }
 
-/* =========================
-   Tablet
-========================= */
-
 @media (max-width: 991.98px) {
   .section-title {
     margin: 50px 0 35px;
@@ -165,10 +154,6 @@
     font-size: 14px;
   }
 }
-
-/* =========================
-   Mobile
-========================= */
 
 @media (max-width: 575.98px) {
   .section-title {
