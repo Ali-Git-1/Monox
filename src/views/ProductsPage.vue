@@ -365,7 +365,7 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, onBeforeUnmount } from "vue";
 import { useRoute, useRouter } from "vue-router";
-import products from "../data/products";
+import { getProducts } from "@/api/products";
 import Footer from "@/components/Footer.vue";
 import { useFavoritesStore } from "@/store/favoritesStore";
 import { useUserStore } from "@/store/userStore";
@@ -382,6 +382,20 @@ const selectedSizes = ref<string[]>([]);
 const minPrice = ref(0);
 const maxPrice = ref(5000000);
 const sortBy = ref("newest");
+const products = ref<Product[]>([]);
+const loading = ref(true);
+const error = ref("");
+
+async function loadProducts() {
+  try {
+    products.value = await getProducts();
+  } catch (e) {
+    error.value = "خطا در بارگذاری محصولات";
+    console.error(e);
+  } finally {
+    loading.value = false;
+  }
+}
 
 function handleScroll() {
   isScrolled.value = window.scrollY > 50;
@@ -389,6 +403,7 @@ function handleScroll() {
 
 onMounted(() => {
   window.addEventListener("scroll", handleScroll);
+  loadProducts();
 });
 
 onBeforeUnmount(() => {
@@ -447,7 +462,7 @@ const searchQuery = computed(() => {
 });
 
 const filteredProducts = computed(() => {
-  let result: Product[] = [...products];
+  let result: Product[] = [...products.value];
 
   const category = currentCategory.value;
 

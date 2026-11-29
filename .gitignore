@@ -37,3 +37,9 @@ __screenshots__/
 
 # Vite
 *.timestamp-*-*.mjs
+
+# environment files
+.env
+.env.*
+!.env.example
+

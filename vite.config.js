@@ -8,6 +8,12 @@ import vueDevTools from "vite-plugin-vue-devtools";
 export default defineConfig({
   plugins: [vue(), vueDevTools()],
   base: "/Monox/",
+  server: {
+    proxy: {
+      "/api": "http://localhost:3000",
+    },
+  },
+
   resolve: {
     alias: {
       "@": fileURLToPath(new URL("./src", import.meta.url)),
