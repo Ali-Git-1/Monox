@@ -1,25 +1,21 @@
 <template>
-  <div class="product-detail-page">
+  <div v-if="product" class="product-detail-page">
     <div class="container py-5">
-      <!-- مسیر صفحه -->
       <div class="mb-4 text-secondary small">صفحه اصلی / محصولات / جزئیات محصول</div>
 
       <div class="row g-5">
-        <!-- ================= عکس محصول ================= -->
         <div class="col-12 col-lg-6">
           <div class="product-detail-image">
             <img :src="resolveImage(product.image)" :alt="product.name" class="img-fluid" />
           </div>
         </div>
 
-        <!-- ================= اطلاعات محصول ================= -->
         <div class="col-12 col-lg-6">
           <div class="product-detail-info">
             <small class="text-secondary">{{ product.brand }}</small>
 
             <h1 class="fw-bold mt-2">{{ product.name }}</h1>
 
-            <!-- رضایت کاربران -->
             <div class="d-flex align-items-center gap-2 my-3">
               <div class="text-warning">★★★★★</div>
 
@@ -28,7 +24,6 @@
 
             <hr />
 
-            <!-- قیمت -->
             <div class="price-section my-4">
               <template v-if="product.discount > 0">
                 <del class="text-secondary"> {{ formatPrice(product.price) }} تومان </del>
@@ -46,7 +41,6 @@
               </template>
             </div>
 
-            <!-- رنگ -->
             <div class="my-4">
               <h6 class="fw-bold mb-3">رنگ</h6>
 
@@ -65,7 +59,6 @@
               </div>
             </div>
 
-            <!-- سایز -->
             <div class="my-4">
               <h6 class="fw-bold mb-3">سایز</h6>
 
@@ -82,7 +75,6 @@
               </div>
             </div>
 
-            <!-- افزودن به سبد -->
             <button class="btn btn-dark btn-lg w-100 rounded-3 mt-3" @click="addToCart">
               <i class="bi bi-cart3 me-2"></i>
               افزودن به سبد خرید
@@ -92,7 +84,6 @@
               {{ cartMessage }}
             </p>
 
-            <!-- علاقه مندی -->
             <button class="btn btn-outline-dark w-100 mt-2 rounded-3" @click="toggleFavorite">
               <i
                 :class="
@@ -108,7 +99,6 @@
               }}
             </button>
 
-            <!-- ضمانت -->
             <div class="guarantee-box mt-4 p-3 rounded-3">
               <div class="d-flex align-items-center gap-3">
                 <i class="bi bi-shield-check fs-3"></i>
@@ -123,8 +113,6 @@
           </div>
         </div>
       </div>
-
-      <!-- ================= مشخصات محصول ================= -->
 
       <div class="product-description mt-5 pt-4">
         <h3 class="fw-bold mb-4">مشخصات محصول</h3>
@@ -163,7 +151,7 @@
   </div>
   <Footer />
 </template>
-<script setup>
+<script setup lang="ts">
 import { computed, ref } from "vue";
 import { useRoute } from "vue-router";
 import products from "../data/products";
@@ -180,26 +168,32 @@ const favoritesStore = useFavoritesStore();
 
 const userStore = useUserStore();
 
-const selectedSize = ref(null);
-const cartMessage = ref("");
-const selectedColor = ref(null);
+const selectedSize = ref<string | null>(null);
+const cartMessage = ref<string>("");
+const selectedColor = ref<string | null>(null);
 
 function toggleFavorite() {
+  const current = product.value;
+  if (!current) return;
+
   if (!userStore.isLoggedIn()) {
     alert("برای افزودن محصول به علاقه‌مندی، ابتدا وارد حساب کاربری شوید.");
     return;
   }
 
-  favoritesStore.toggleFavorite(product.value);
+  favoritesStore.toggleFavorite(current);
 }
 
 function addToCart() {
+  const current = product.value;
+  if (!current) return;
+
   if (!selectedSize.value) {
     cartMessage.value = "لطفاً ابتدا سایز محصول را انتخاب کنید.";
     return;
   }
 
-  cartStore.addToCart(product.value, selectedSize.value, selectedColor.value);
+  cartStore.addToCart(current, selectedSize.value, selectedColor.value);
 
   cartMessage.value = "محصول با موفقیت به سبد خرید اضافه شد.";
 }
@@ -207,14 +201,15 @@ function addToCart() {
 const product = computed(() => {
   return products.find((item) => item.id === Number(route.params.id));
 });
-function formatPrice(price) {
+function formatPrice(price: number) {
   return price.toLocaleString("fa-IR");
 }
-function resolveImage(image) {
+function resolveImage(image: string) {
   return new URL(`../assets/Images Products/${image}`, import.meta.url).href;
 }
-function getColorName(color) {
-  const colors = {
+
+function getColorName(color: string) {
+  const colors: Record<string, string> = {
     black: "مشکی",
     white: "سفید",
     gray: "خاکستری",

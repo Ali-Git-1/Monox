@@ -362,21 +362,23 @@
   <Footer />
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { ref, computed, onMounted, onBeforeUnmount } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import products from "../data/products";
 import Footer from "@/components/Footer.vue";
 import { useFavoritesStore } from "@/store/favoritesStore";
 import { useUserStore } from "@/store/userStore";
+import type { Product } from "@/types/product";
 
 const favoritesStore = useFavoritesStore();
 const userStore = useUserStore();
 const router = useRouter();
 
 const isScrolled = ref(false);
-const selectedColors = ref([]);
-const selectedSizes = ref([]);
+const selectedColors = ref<string[]>([]);
+const selectedSizes = ref<string[]>([]);
+
 const minPrice = ref(0);
 const maxPrice = ref(5000000);
 const sortBy = ref("newest");
@@ -393,7 +395,7 @@ onBeforeUnmount(() => {
   window.removeEventListener("scroll", handleScroll);
 });
 
-function handleFavorite(product) {
+function handleFavorite(product: Product) {
   if (!userStore.isLoggedIn()) {
     router.push("/login");
     return;
@@ -404,10 +406,10 @@ function handleFavorite(product) {
 
 const route = useRoute();
 const showFilters = ref(false);
-const selectedBrands = ref([]);
-const selectedCategories = ref([]);
-// لود صحیح عکس‌ها (چه عکس‌های لوکال در assets و چه لینک‌های اینترنتی)
-const resolveImage = (imgSrc) => {
+const selectedBrands = ref<string[]>([]);
+const selectedCategories = ref<string[]>([]);
+
+const resolveImage = (imgSrc: string) => {
   if (!imgSrc) return "";
   if (imgSrc.startsWith("http://") || imgSrc.startsWith("https://")) {
     return imgSrc;
@@ -416,7 +418,6 @@ const resolveImage = (imgSrc) => {
   return new URL(`../assets/Images Products/${fileName}`, import.meta.url).href;
 };
 
-// بررسی دسته‌بندی با روت
 const currentCategory = computed(() => {
   if (route.path.includes("/products/simple")) {
     return "simple";
@@ -446,14 +447,15 @@ const searchQuery = computed(() => {
 });
 
 const filteredProducts = computed(() => {
-  let result = products;
+  let result: Product[] = [...products];
 
-  // دسته‌بندی
-  if (currentCategory.value) {
-    if (currentCategory.value === "upper-body" || currentCategory.value === "bottom-body") {
-      result = result.filter((product) => product.category === currentCategory.value);
+  const category = currentCategory.value;
+
+  if (category) {
+    if (category === "upper-body" || category === "bottom-body") {
+      result = result.filter((product) => product.category === category);
     } else {
-      result = result.filter((product) => product.subcategories?.includes(currentCategory.value));
+      result = result.filter((product) => product.subcategories?.includes(category));
     }
   }
 
@@ -472,7 +474,6 @@ const filteredProducts = computed(() => {
     );
   }
 
-  // جستجو
   if (searchQuery.value) {
     result = result.filter((product) => {
       const name = product.name?.toLowerCase() || "";
@@ -508,11 +509,11 @@ const filteredProducts = computed(() => {
 });
 
 // توابع کمکی برای محاسبات و فرمت قیمت
-const calculateDiscountPrice = (price, discount) => {
+const calculateDiscountPrice = (price: number, discount: number) => {
   return Math.round(price * (1 - discount / 100));
 };
 
-const formatPrice = (value) => {
+const formatPrice = (value: number | string) => {
   return Number(value).toLocaleString("fa-IR");
 };
 </script>

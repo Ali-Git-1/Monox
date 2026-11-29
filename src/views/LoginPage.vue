@@ -1,7 +1,7 @@
-<script setup>
+<script setup lang="ts">
 import { ref } from "vue";
 import { useRouter } from "vue-router";
-import { useUserStore } from "../store/userStore";
+import { useUserStore, type User } from "../store/userStore";
 import { useCartStore } from "@/store/cartStore";
 import { useFavoritesStore } from "@/store/favoritesStore";
 
@@ -17,30 +17,23 @@ const favoritesStore = useFavoritesStore();
 function handleLogin() {
   errorMessage.value = "";
 
-  // دریافت کاربران ثبت‌نام‌شده
-  const users = JSON.parse(localStorage.getItem("users") || "[]");
+  const users: User[] = JSON.parse(localStorage.getItem("users") || "[]");
 
-  // پیدا کردن کاربر
   const user = users.find(
     (item) => item.username === username.value && item.password === password.value,
   );
 
-  // اگر کاربر پیدا نشد
   if (!user) {
     errorMessage.value = "نام کاربری یا رمز عبور اشتباه است.";
     return;
   }
 
-  // ذخیره کاربر واردشده
   userStore.login(user);
 
-  // برگرداندن سبد خرید کاربر
   cartStore.loadCart();
 
-  // برگرداندن علاقه‌مندی‌های کاربر
   favoritesStore.loadFavorites();
 
-  // انتقال به صفحه اصلی
   router.push("/");
 }
 </script>
@@ -53,7 +46,6 @@ function handleLogin() {
       <p class="text-secondary mb-4">برای ورود، نام کاربری و رمز عبور خود را وارد کنید</p>
 
       <form @submit.prevent="handleLogin">
-        <!-- نام کاربری -->
         <div class="mb-3">
           <label class="form-label"> نام کاربری </label>
 
@@ -66,7 +58,6 @@ function handleLogin() {
           />
         </div>
 
-        <!-- رمز عبور -->
         <div class="mb-3">
           <label class="form-label"> رمز عبور </label>
 
@@ -79,12 +70,10 @@ function handleLogin() {
           />
         </div>
 
-        <!-- خطا -->
         <p v-if="errorMessage" class="text-danger small">
           {{ errorMessage }}
         </p>
 
-        <!-- ورود -->
         <button type="submit" class="btn btn-dark w-100">ورود</button>
       </form>
 

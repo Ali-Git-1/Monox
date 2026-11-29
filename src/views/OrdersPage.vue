@@ -1,72 +1,41 @@
-<script setup>
+<script setup lang="ts">
 import { useOrdersStore } from "../store/ordersStore";
 
 const ordersStore = useOrdersStore();
 
 ordersStore.loadOrders();
 
-function resolveImage(image) {
-  return new URL(
-    `../assets/Images Products/${image}`,
-    import.meta.url
-  ).href;
+function resolveImage(image: string) {
+  return new URL(`../assets/Images Products/${image}`, import.meta.url).href;
 }
 </script>
 
 <template>
   <div class="orders-page">
     <div class="container py-5">
-
-      <!-- عنوان -->
       <div class="mb-5">
-        <h2 class="orders-title fw-bold">
-          سفارش‌های من
-        </h2>
+        <h2 class="orders-title fw-bold">سفارش‌های من</h2>
 
-        <p class="text-secondary mb-0">
-          مشاهده و پیگیری سفارش‌های ثبت‌شده
-        </p>
+        <p class="text-secondary mb-0">مشاهده و پیگیری سفارش‌های ثبت‌شده</p>
       </div>
 
-      <!-- بدون سفارش -->
-      <div
-        v-if="ordersStore.orders.length === 0"
-        class="empty-orders text-center py-5"
-      >
+      <div v-if="ordersStore.orders.length === 0" class="empty-orders text-center py-5">
         <i class="bi bi-box-seam"></i>
 
-        <h4 class="mt-3">
-          هنوز سفارشی ثبت نکرده‌اید.
-        </h4>
+        <h4 class="mt-3">هنوز سفارشی ثبت نکرده‌اید.</h4>
 
-        <p class="text-secondary">
-          بعد از ثبت سفارش، اطلاعات آن در این قسمت نمایش داده می‌شود.
-        </p>
+        <p class="text-secondary">بعد از ثبت سفارش، اطلاعات آن در این قسمت نمایش داده می‌شود.</p>
 
-        <router-link
-          to="/products/upper-body"
-          class="btn btn-dark mt-2"
-        >
+        <router-link to="/products/upper-body" class="btn btn-dark mt-2">
           مشاهده محصولات
         </router-link>
       </div>
 
-      <!-- سفارش‌ها -->
       <div v-else>
-
-        <div
-          v-for="order in ordersStore.orders"
-          :key="order.id"
-          class="order-card mb-4"
-        >
-
-          <!-- هدر سفارش -->
+        <div v-for="order in ordersStore.orders" :key="order.id" class="order-card mb-4">
           <div class="order-header">
-
             <div>
-              <div class="order-number">
-                سفارش #{{ order.id }}
-              </div>
+              <div class="order-number">سفارش #{{ order.id }}</div>
 
               <div class="order-date mt-1">
                 {{ order.date }}
@@ -76,16 +45,9 @@ function resolveImage(image) {
             <span class="order-status">
               {{ order.status }}
             </span>
-
           </div>
 
-          <!-- محصولات سفارش -->
-          <div
-            v-for="item in order.items"
-            :key="item.product.id"
-            class="order-item"
-          >
-
+          <div v-for="item in order.items" :key="item.product.id" class="order-item">
             <img
               :src="resolveImage(item.product.image)"
               :alt="item.product.name"
@@ -93,51 +55,28 @@ function resolveImage(image) {
             />
 
             <div class="order-item-info">
-
               <h6 class="order-item-name">
                 {{ item.product.name }}
               </h6>
 
-              <div class="order-item-quantity">
-                تعداد: {{ item.quantity }}
-              </div>
+              <div class="order-item-quantity">تعداد: {{ item.quantity }}</div>
 
-              <div
-                v-if="item.size"
-                class="order-item-quantity"
-              >
-                سایز: {{ item.size }}
-              </div>
+              <div v-if="item.size" class="order-item-quantity">سایز: {{ item.size }}</div>
 
-              <div
-                v-if="item.color"
-                class="order-item-quantity"
-              >
-                رنگ: {{ item.color }}
-              </div>
-
+              <div v-if="item.color" class="order-item-quantity">رنگ: {{ item.color }}</div>
             </div>
-
           </div>
 
-          <!-- مبلغ کل -->
           <div class="order-total">
-
-            <span class="text-secondary">
-              مبلغ کل سفارش
-            </span>
+            <span class="text-secondary"> مبلغ کل سفارش </span>
 
             <strong>
               {{ order.totalPrice.toLocaleString() }}
               تومان
             </strong>
-
           </div>
-
         </div>
-
       </div>
-
     </div>
   </div>
 </template>

@@ -1,9 +1,9 @@
-<script setup>
+<script setup lang="ts">
 import { useFavoritesStore } from "../store/favoritesStore";
 
 const favoritesStore = useFavoritesStore();
 
-function resolveImage(image) {
+function resolveImage(image: string) {
   return new URL(`../assets/Images Products/${image}`, import.meta.url).href;
 }
 </script>
@@ -12,7 +12,6 @@ function resolveImage(image) {
   <div class="container py-5">
     <h2 class="text-center mb-5">علاقه‌مندی‌های من ❤️</h2>
 
-    <!-- وقتی محصولی وجود ندارد -->
     <div v-if="favoritesStore.favorites.length === 0" class="empty-favorites text-center">
       <i class="bi bi-heart"></i>
 
@@ -23,7 +22,6 @@ function resolveImage(image) {
       </router-link>
     </div>
 
-    <!-- محصولات علاقه‌مندی -->
     <div v-else class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-4">
       <div v-for="product in favoritesStore.favorites" :key="product.id" class="col">
         <div class="favorite-card h-100">
@@ -63,7 +61,6 @@ function resolveImage(image) {
             </div>
           </router-link>
 
-          <!-- حذف از علاقه‌مندی -->
           <button
             class="remove-favorite-btn"
             @click="favoritesStore.toggleFavorite(product)"
