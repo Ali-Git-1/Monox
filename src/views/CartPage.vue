@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import { useCartStore } from "../store/cartStore";
 import { useUserStore } from "../store/userStore";
 import { useRouter } from "vue-router";
@@ -13,7 +13,7 @@ const walletStore = useWalletStore();
 
 walletStore.loadWallet();
 
-function resolveImage(image) {
+function resolveImage(image: string) {
   return new URL(`../assets/Images Products/${image}`, import.meta.url).href;
 }
 
@@ -54,17 +54,14 @@ function handleOrder() {
   <div class="container py-5">
     <h2 class="mb-4">سبد خرید</h2>
 
-    <!-- سبد خالی -->
     <div v-if="cartStore.cart.length === 0" class="alert alert-light border text-center">
       سبد خرید شما خالی است.
     </div>
 
-    <!-- محصولات -->
     <div v-else>
       <div v-for="(item, index) in cartStore.cart" :key="index" class="card mb-3 cart-product-card">
         <div class="card-body">
           <div class="row align-items-center">
-            <!-- عکس -->
             <div class="col-md-2">
               <img
                 :src="resolveImage(item.product.image)"
@@ -73,7 +70,6 @@ function handleOrder() {
               />
             </div>
 
-            <!-- اطلاعات محصول -->
             <div class="col-md-5">
               <h5 class="mb-3">
                 {{ item.product.name }}
@@ -86,7 +82,6 @@ function handleOrder() {
               <p class="mb-1">رنگ: {{ item.color }}</p>
             </div>
 
-            <!-- قیمت و تعداد -->
             <div class="col-md-5">
               <div class="mb-3">
                 <p
@@ -108,7 +103,6 @@ function handleOrder() {
                 </p>
               </div>
 
-              <!-- تعداد -->
               <div class="quantity-box">
                 <button
                   class="btn btn-outline-dark btn-sm"
@@ -140,7 +134,6 @@ function handleOrder() {
         </div>
       </div>
 
-      <!-- جمع کل و ثبت سفارش -->
       <div class="cart-summary">
         <div class="cart-total">
           <span class="cart-total-title"> مبلغ کل سبد خرید </span>
