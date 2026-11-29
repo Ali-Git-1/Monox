@@ -1,4 +1,4 @@
-<script setup></script>
+<script setup lang="ts"></script>
 
 <template>
   <section class="newsletter">
@@ -125,9 +125,7 @@
   transform: translateY(-5px);
 }
 
-/* =========================
-   Newsletter Responsive
-========================= */
+
 
 @media (max-width: 991.98px) {
   .newsletter {

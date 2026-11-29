@@ -16,7 +16,7 @@
   </div>
 </template>
 
-<script setup></script>
+<script setup lang="ts"></script>
 
 <style scoped>
 .support-wrapper {
@@ -32,8 +32,6 @@
   align-items: center;
   gap: 12px;
 }
-
-/* پیام کنار دکمه */
 
 .support-message {
   background: #111;
@@ -56,8 +54,6 @@
 
   animation: messageShow 10s infinite;
 }
-
-/* دکمه واتساپ */
 
 .support-button {
   width: 62px;
@@ -83,15 +79,11 @@
   transition: 1s;
 }
 
-/* Hover */
-
 .support-button:hover {
   transform: scale(1.1);
   border: 10px solid green;
   border: 50%;
 }
-
-/* انیمیشن توجه دکمه */
 
 @keyframes whatsappPulse {
   0% {
@@ -119,8 +111,6 @@
   }
 }
 
-/* نمایش پیام */
-
 @keyframes messageShow {
   0% {
     opacity: 0;
@@ -147,8 +137,6 @@
     transform: translateX(15px);
   }
 }
-
-/* موبایل */
 
 @media (max-width: 768px) {
   .support-wrapper {

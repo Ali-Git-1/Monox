@@ -18,7 +18,7 @@
   </section>
 </template>
 
-<script setup></script>
+<script setup lang="ts"></script>
 
 <style scoped>
 .categories {
@@ -99,10 +99,6 @@
 .card:hover {
   transform: translateY(-8px);
 }
-
-/* =========================
-   Categories Responsive
-========================= */
 
 @media (max-width: 991.98px) {
   .categories {

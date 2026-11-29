@@ -2,14 +2,12 @@
   <footer class="footer">
     <div class="container py-5">
       <div class="row g-4">
-        <!-- درباره Monox -->
         <div class="col-12 col-md-6 col-lg-4">
           <h3 class="footer-logo">Monox</h3>
 
           <p>فروشگاه اینترنتی لباس مردانه با جدیدترین استایل‌ها و کالکشن‌های روز دنیا.</p>
         </div>
 
-        <!-- لینک ها -->
         <div class="col-6 col-md-3 col-lg-2">
           <h5>دسترسی سریع</h5>
 
@@ -21,7 +19,6 @@
           </ul>
         </div>
 
-        <!-- خدمات -->
         <div class="col-6 col-md-3 col-lg-2">
           <h5>خدمات مشتریان</h5>
 
@@ -33,7 +30,6 @@
           </ul>
         </div>
 
-        <!-- ارتباط -->
         <div class="col-12 col-lg-4">
           <h5>با ما در ارتباط باشید</h5>
 
@@ -56,7 +52,6 @@
       </div>
     </div>
 
-    <!-- پایین Footer -->
 
     <div class="footer-bottom">
       <div class="container">
@@ -66,7 +61,7 @@
   </footer>
 </template>
 
-<script setup></script>
+<script setup lang="ts"></script>
 
 <style scoped>
 .footer {
@@ -77,7 +72,6 @@
   color: white;
 }
 
-/* لوگو */
 
 .footer-logo {
   font-size: 32px;
@@ -87,7 +81,6 @@
   letter-spacing: 3px;
 }
 
-/* متن */
 
 .footer p {
   color: #aaa;
@@ -97,7 +90,6 @@
   font-size: 14px;
 }
 
-/* عنوان */
 
 .footer h5 {
   margin-bottom: 20px;
@@ -105,7 +97,6 @@
   font-weight: 700;
 }
 
-/* لیست */
 
 .footer ul {
   list-style: none;
@@ -133,7 +124,6 @@
   padding-right: 5px;
 }
 
-/* شبکه های اجتماعی */
 
 .social-icons {
   display: flex;
@@ -171,7 +161,6 @@
   transform: translateY(-4px);
 }
 
-/* پایین */
 
 .footer-bottom {
   padding: 20px 0;
@@ -183,7 +172,6 @@
   font-size: 13px;
 }
 
-/* موبایل */
 
 @media (max-width: 575.98px) {
   .footer {
