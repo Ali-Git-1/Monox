@@ -152,9 +152,11 @@
   <Footer />
 </template>
 <script setup lang="ts">
-import { computed, ref } from "vue";
+import { ref, watch } from "vue";
 import { useRoute } from "vue-router";
-import products from "../data/products";
+import { getProduct } from "@/api/products";
+import type { Product } from "@/types/product";
+
 import Footer from "@/components/Footer.vue";
 import { useCartStore } from "@/store/cartStore";
 import { useFavoritesStore } from "@/store/favoritesStore";
@@ -198,9 +200,19 @@ function addToCart() {
   cartMessage.value = "محصول با موفقیت به سبد خرید اضافه شد.";
 }
 
-const product = computed(() => {
-  return products.find((item) => item.id === Number(route.params.id));
-});
+const product = ref<Product | null>(null);
+
+async function loadProduct() {
+  try {
+    product.value = await getProduct(Number(route.params.id));
+  } catch (e) {
+    product.value = null;
+    console.error(e);
+  }
+}
+
+watch(() => route.params.id, loadProduct, { immediate: true });
+
 function formatPrice(price: number) {
   return price.toLocaleString("fa-IR");
 }
