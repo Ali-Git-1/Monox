@@ -5,7 +5,6 @@ import Footer from "@/components/Footer.vue";
 import Newsletter from "@/components/Newsletter.vue";
 import Slider from "@/components/Slider.vue";
 import SupportButton from "@/components/SupportButton.vue";
-import Header from "@/Header.vue";
 </script>
 
 <template>

@@ -1,41 +1,99 @@
 <script setup lang="ts">
-import { ref } from "vue";
+import { ref, onUnmounted } from "vue";
 import { useRouter } from "vue-router";
-import { useUserStore, type User } from "../store/userStore";
+import { useUserStore } from "@/store/userStore";
 import { useCartStore } from "@/store/cartStore";
 import { useFavoritesStore } from "@/store/favoritesStore";
 
-const username = ref("");
-const password = ref("");
+interface ServerUser {
+  id: string;
+  phone: string;
+  name: string;
+  balance: number;
+}
+
+interface VerifyResponse {
+  token: string;
+  user: ServerUser;
+}
+
+const phone = ref("");
+const code = ref("");
+const step = ref<"phone" | "code">("phone");
 const errorMessage = ref("");
+const loading = ref(false);
+const resendSeconds = ref(0);
+let timer: number | undefined;
 
 const router = useRouter();
 const userStore = useUserStore();
 const cartStore = useCartStore();
 const favoritesStore = useFavoritesStore();
 
-function handleLogin() {
-  errorMessage.value = "";
-
-  const users: User[] = JSON.parse(localStorage.getItem("users") || "[]");
-
-  const user = users.find(
-    (item) => item.username === username.value && item.password === password.value,
-  );
-
-  if (!user) {
-    errorMessage.value = "نام کاربری یا رمز عبور اشتباه است.";
-    return;
-  }
-
-  userStore.login(user);
-
-  cartStore.loadCart();
-
-  favoritesStore.loadFavorites();
-
-  router.push("/");
+async function post<T>(url: string, body: unknown): Promise<T> {
+  const res = await fetch(`/api${url}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || "خطا در ارتباط با سرور");
+  return data as T;
 }
+
+function startResendTimer(seconds: number) {
+  resendSeconds.value = seconds;
+  clearInterval(timer);
+  timer = window.setInterval(() => {
+    resendSeconds.value--;
+    if (resendSeconds.value <= 0) clearInterval(timer);
+  }, 1000);
+}
+
+async function requestOtp() {
+  errorMessage.value = "";
+  loading.value = true;
+  try {
+    await post<{ ok: boolean }>("/auth/request-otp", { phone: phone.value });
+    step.value = "code";
+    code.value = "";
+    startResendTimer(60);
+  } catch (err) {
+    errorMessage.value = (err as Error).message;
+    if (resendSeconds.value > 0) return;
+  } finally {
+    loading.value = false;
+  }
+}
+
+async function verifyOtp() {
+  errorMessage.value = "";
+  loading.value = true;
+  try {
+    const data = await post<VerifyResponse>("/auth/verify-otp", {
+      phone: phone.value,
+      code: code.value,
+    });
+
+    localStorage.setItem("token", data.token);
+    userStore.login(data.user);
+    cartStore.loadCart();
+    favoritesStore.loadFavorites();
+    router.push("/");
+  } catch (err) {
+    errorMessage.value = (err as Error).message;
+  } finally {
+    loading.value = false;
+  }
+}
+
+function backToPhone() {
+  step.value = "phone";
+  code.value = "";
+  errorMessage.value = "";
+}
+
+onUnmounted(() => clearInterval(timer));
 </script>
 
 <template>
@@ -43,44 +101,63 @@ function handleLogin() {
     <div class="login-box">
       <h2>ورود به حساب</h2>
 
-      <p class="text-secondary mb-4">برای ورود، نام کاربری و رمز عبور خود را وارد کنید</p>
+      <form v-if="step === 'phone'" @submit.prevent="requestOtp">
+        <p class="text-secondary mb-4">شماره موبایل خود را وارد کنید</p>
 
-      <form @submit.prevent="handleLogin">
         <div class="mb-3">
-          <label class="form-label"> نام کاربری </label>
-
+          <label class="form-label">شماره موبایل</label>
           <input
-            v-model="username"
-            type="text"
+            v-model="phone"
+            type="tel"
             class="form-control"
-            placeholder="نام کاربری"
+            placeholder="09xxxxxxxxx"
+            dir="ltr"
             required
           />
         </div>
 
-        <div class="mb-3">
-          <label class="form-label"> رمز عبور </label>
+        <p v-if="errorMessage" class="text-danger small">{{ errorMessage }}</p>
 
-          <input
-            v-model="password"
-            type="password"
-            class="form-control"
-            placeholder="رمز عبور"
-            required
-          />
-        </div>
-
-        <p v-if="errorMessage" class="text-danger small">
-          {{ errorMessage }}
-        </p>
-
-        <button type="submit" class="btn btn-dark w-100">ورود</button>
+        <button type="submit" class="btn btn-dark w-100" :disabled="loading">
+          {{ loading ? "در حال ارسال..." : "دریافت کد" }}
+        </button>
       </form>
 
-      <p class="mt-4 mb-0 text-center">
-        حساب کاربری ندارید؟
-        <router-link to="/signup"> ثبت نام </router-link>
-      </p>
+      <form v-else @submit.prevent="verifyOtp">
+        <p class="text-secondary mb-4">کد ۶ رقمی ارسال‌شده به {{ phone }} را وارد کنید</p>
+
+        <div class="mb-3">
+          <label class="form-label">کد تأیید</label>
+          <input
+            v-model="code"
+            type="text"
+            inputmode="numeric"
+            maxlength="6"
+            class="form-control"
+            placeholder="______"
+            dir="ltr"
+            required
+          />
+        </div>
+
+        <p v-if="errorMessage" class="text-danger small">{{ errorMessage }}</p>
+
+        <button type="submit" class="btn btn-dark w-100 mb-3" :disabled="loading">
+          {{ loading ? "در حال بررسی..." : "ورود" }}
+        </button>
+
+        <div class="d-flex justify-content-between small">
+          <button type="button" class="btn btn-link p-0" @click="backToPhone">تغییر شماره</button>
+          <button
+            type="button"
+            class="btn btn-link p-0"
+            :disabled="resendSeconds > 0 || loading"
+            @click="requestOtp"
+          >
+            {{ resendSeconds > 0 ? `ارسال مجدد (${resendSeconds})` : "ارسال مجدد کد" }}
+          </button>
+        </div>
+      </form>
     </div>
   </div>
 </template>

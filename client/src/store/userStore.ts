@@ -2,8 +2,10 @@ import { defineStore } from "pinia";
 import { ref } from "vue";
 
 export interface User {
-  id: number | string;
-  [key: string]: unknown;
+  id: string;
+  phone: string;
+  name: string;
+  balance: number;
 }
 
 export const useUserStore = defineStore("user", () => {
@@ -19,6 +21,7 @@ export const useUserStore = defineStore("user", () => {
     currentUser.value = null;
 
     localStorage.removeItem("currentUser");
+    localStorage.removeItem("token");
   }
 
   function isLoggedIn(): boolean {

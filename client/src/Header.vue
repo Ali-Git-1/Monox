@@ -55,7 +55,7 @@
           <i class="bi bi-person"></i>
 
           <span>
-            {{ userStore.currentUser?.username }}
+            {{ userStore.currentUser?.name || userStore.currentUser?.phone }}
           </span>
         </router-link>
       </div>

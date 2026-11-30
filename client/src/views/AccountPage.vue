@@ -39,10 +39,10 @@ function handleIncreaseWallet() {
   <div class="account-page">
     <div class="container py-5">
       <div class="account-header mb-5">
-        <h1 class="fw-bold">سلام {{ userStore.currentUser?.username }}! 👋</h1>
+        <h1 class="fw-bold">سلام {{ userStore.currentUser?.phone }}! 👋</h1>
 
         <p class="text-secondary mb-0">
-          {{ userStore.currentUser?.mobile }}
+          {{ userStore.currentUser?.phone }}
         </p>
       </div>
 
@@ -120,21 +120,14 @@ function handleIncreaseWallet() {
         <div class="info-row">
           <span>نام کاربری</span>
           <strong>
-            {{ userStore.currentUser?.username }}
+            {{ userStore.currentUser?.phone }}
           </strong>
         </div>
 
         <div class="info-row">
           <span>شماره موبایل</span>
           <strong>
-            {{ userStore.currentUser?.mobile }}
-          </strong>
-        </div>
-
-        <div class="info-row">
-          <span>ایمیل</span>
-          <strong>
-            {{ userStore.currentUser?.email }}
+            {{ userStore.currentUser?.phone }}
           </strong>
         </div>
       </div>
