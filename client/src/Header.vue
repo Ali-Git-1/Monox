@@ -34,10 +34,16 @@
         <!-- Actions (Mobile Bottom Bar) -->
         <div class="header-actions">
           <!-- Favorites -->
-          <router-link to="/favorites" class="header-icon" title="علاقه‌مندی‌ها">
+          <router-link
+            to="/favorites"
+            class="header-icon"
+            active-class="active"
+            title="علاقه‌مندی‌ها"
+          >
             <i
               :class="favoritesStore.favorites.length > 0 ? 'bi bi-heart-fill' : 'bi bi-heart'"
             ></i>
+            <span class="mobile-action-text">علاقه‌مندی</span>
 
             <span v-if="favoritesStore.favorites.length > 0" class="icon-badge">
               {{ favoritesStore.favorites.length }}
@@ -45,8 +51,9 @@
           </router-link>
 
           <!-- Cart -->
-          <router-link to="/cart" class="header-icon" title="سبد خرید">
+          <router-link to="/cart" class="header-icon" active-class="active" title="سبد خرید">
             <i class="bi bi-bag"></i>
+            <span class="mobile-action-text">سبد خرید</span>
 
             <span v-if="cartStore.totalItems() > 0" class="icon-badge">
               {{ cartStore.totalItems() }}
@@ -54,11 +61,11 @@
           </router-link>
 
           <!-- Account -->
-          <router-link v-if="!isLoggedIn" to="/login" class="login-link">
+          <router-link v-if="!isLoggedIn" to="/login" class="login-link" active-class="active">
             ورود | ثبت نام
           </router-link>
 
-          <router-link v-else to="/account" class="user-link">
+          <router-link v-else to="/account" class="user-link" active-class="active">
             <i class="bi bi-person"></i>
 
             <span>
@@ -67,14 +74,6 @@
           </router-link>
         </div>
       </div>
-
-      <!-- ========================= -->
-      <!-- Desktop Navigation -->
-      <!-- ========================= -->
-
-      <!-- ========================= -->
-      <!-- Mobile Menu -->
-      <!-- ========================= -->
 
       <div v-if="mobileMenuOpen" class="mobile-menu">
         <!-- Home -->
@@ -1132,15 +1131,6 @@ onBeforeUnmount(() => {
     font-size: 12px;
   }
 
-  .header-actions {
-    display: flex;
-    justify-content: space-around;
-    width: 100%;
-    padding: 10px 0;
-    border-top: 1px solid #eee;
-    background: #fafafa;
-  }
-
   .header-icon,
   .login-link,
   .user-link {
@@ -1190,6 +1180,87 @@ onBeforeUnmount(() => {
     margin: 0;
     overflow: hidden;
     transform: translateY(-100%);
+  }
+  .header-actions {
+    bottom: calc(16px + env(safe-area-inset-bottom));
+    width: calc(100% - 32px);
+    max-width: 420px;
+    padding: 8px;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    border-radius: 26px;
+  }
+
+  .header-icon,
+  .login-link,
+  .user-link {
+    min-height: 58px;
+    padding: 8px 4px;
+    gap: 5px;
+    background: transparent;
+    border: none;
+    border-radius: 18px;
+    color: #6b7280;
+    overflow: visible;
+  }
+
+  .header-icon i,
+  .user-link i {
+    font-size: 22px;
+    line-height: 1;
+  }
+
+  .header-icon .mobile-action-text,
+  .login-link,
+  .user-link span {
+    font-size: 11px;
+    font-weight: 600;
+    color: inherit;
+  }
+
+  .header-icon:hover,
+  .login-link:hover,
+  .user-link:hover {
+    transform: none;
+    box-shadow: none;
+    background: #f1f3f5;
+    border: none;
+  }
+
+  .header-icon:active,
+  .login-link:active,
+  .user-link:active {
+    transform: scale(0.94);
+    background: #e5e7eb;
+    box-shadow: none;
+  }
+
+  /* Active page: stays until the user leaves that page */
+  .header-icon.active,
+  .login-link.active,
+  .user-link.active {
+    background: #111;
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+  }
+
+  .header-icon.active:hover,
+  .login-link.active:hover,
+  .user-link.active:hover {
+    background: #111;
+    color: #fff;
+  }
+
+  .icon-badge {
+    top: -6px;
+    right: calc(50% - 22px);
+    min-width: 18px;
+    height: 18px;
+    background: #e11d48;
+    border: 2px solid #fff;
+    font-size: 10px;
+    font-weight: 700;
   }
 }
 
