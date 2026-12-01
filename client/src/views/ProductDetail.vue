@@ -3,7 +3,7 @@
     <div class="container py-5">
       <div class="mb-4 text-secondary small">صفحه اصلی / محصولات / جزئیات محصول</div>
 
-      <div class="row g-5">
+      <div class="row g-4 g-lg-5">
         <div class="col-12 col-lg-6">
           <div class="product-detail-image">
             <img :src="resolveImage(product.image)" :alt="product.name" class="img-fluid" />
@@ -233,6 +233,16 @@ function getColorName(color: string) {
 }
 </script>
 <style scoped>
+.product-detail-page {
+  overflow-x: hidden;
+}
+
+@media (max-width: 991.98px) {
+  .product-detail-page .row {
+    --bs-gutter-x: 0;
+  }
+}
+
 .product-detail-page {
   direction: rtl;
   background: #fff;
