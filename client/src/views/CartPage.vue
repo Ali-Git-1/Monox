@@ -17,6 +17,10 @@ function resolveImage(image: string) {
   return new URL(`../assets/Images Products/${image}`, import.meta.url).href;
 }
 
+function finalPrice(price: number, discount?: number) {
+  return (price - (price * (discount || 0)) / 100).toLocaleString();
+}
+
 function handleOrder() {
   if (!userStore.isLoggedIn()) {
     router.push("/login");
@@ -51,97 +55,58 @@ function handleOrder() {
 </script>
 
 <template>
-  <div class="container py-5">
-    <h2 class="mb-4">سبد خرید</h2>
+  <div class="cart-page container py-5">
+    <h2 class="cart-title mb-4">سبد خرید</h2>
 
-    <div v-if="cartStore.cart.length === 0" class="alert alert-light border text-center">
-      سبد خرید شما خالی است.
+    <div v-if="cartStore.cart.length === 0" class="empty-cart">
+      <i class="bi bi-bag"></i>
+      <p>سبد خرید شما خالی است.</p>
     </div>
 
-    <div v-else>
-      <div v-for="(item, index) in cartStore.cart" :key="index" class="card mb-3 cart-product-card">
-        <div class="card-body">
-          <div class="row align-items-center">
-            <div class="col-md-2">
-              <img
-                :src="resolveImage(item.product.image)"
-                :alt="item.product.name"
-                class="img-fluid rounded cart-product-image"
-              />
-            </div>
+    <div v-else class="cart-list">
+      <div v-for="(item, index) in cartStore.cart" :key="index" class="cart-item">
+        <img
+          :src="resolveImage(item.product.image)"
+          :alt="item.product.name"
+          class="cart-item-image"
+        />
 
-            <div class="col-md-5">
-              <h5 class="mb-3">
-                {{ item.product.name }}
-              </h5>
+        <h5 class="cart-item-name">{{ item.product.name }}</h5>
 
-              <p class="mb-1">برند: {{ item.product.brand }}</p>
+        <div class="cart-item-meta">
+          <span>برند: {{ item.product.brand }}</span>
+          <span>سایز: {{ item.size }}</span>
+          <span>رنگ: {{ item.color }}</span>
+        </div>
 
-              <p class="mb-1">سایز: {{ item.size }}</p>
+        <div class="cart-item-price">
+          <p v-if="item.product.discount" class="old-price">
+            {{ item.product.price.toLocaleString() }} تومان
+          </p>
+          <p class="new-price">{{ finalPrice(item.product.price, item.product.discount) }} تومان</p>
+        </div>
 
-              <p class="mb-1">رنگ: {{ item.color }}</p>
-            </div>
-
-            <div class="col-md-5">
-              <div class="mb-3">
-                <p
-                  v-if="item.product.discount"
-                  class="text-muted text-decoration-line-through mb-1"
-                >
-                  {{ item.product.price.toLocaleString() }}
-                  تومان
-                </p>
-
-                <p class="fw-bold mb-0">
-                  {{
-                    (
-                      item.product.price -
-                      (item.product.price * (item.product.discount || 0)) / 100
-                    ).toLocaleString()
-                  }}
-                  تومان
-                </p>
-              </div>
-
-              <div class="quantity-box">
-                <button
-                  class="btn btn-outline-dark btn-sm"
-                  @click="cartStore.decreaseQuantity(index)"
-                >
-                  −
-                </button>
-
-                <span class="fw-bold quantity-number">
-                  {{ item.quantity }}
-                </span>
-
-                <button
-                  class="btn btn-outline-dark btn-sm"
-                  @click="cartStore.increaseQuantity(index)"
-                >
-                  +
-                </button>
-                <button
-                  class="delete-cart-btn"
-                  @click="cartStore.removeFromCart(index)"
-                  title="حذف محصول"
-                >
-                  <i class="bi bi-trash3"></i>
-                </button>
-              </div>
-            </div>
+        <div class="cart-item-actions">
+          <div class="quantity-box">
+            <button @click="cartStore.decreaseQuantity(index)">−</button>
+            <span class="quantity-number">{{ item.quantity }}</span>
+            <button @click="cartStore.increaseQuantity(index)">+</button>
           </div>
+
+          <button
+            class="delete-cart-btn"
+            title="حذف محصول"
+            @click="cartStore.removeFromCart(index)"
+          >
+            <i class="bi bi-trash3"></i>
+          </button>
         </div>
       </div>
 
       <div class="cart-summary">
         <div class="cart-total">
-          <span class="cart-total-title"> مبلغ کل سبد خرید </span>
-
-          <strong>
-            {{ cartStore.totalPrice().toLocaleString() }}
-            تومان
-          </strong>
+          <span class="cart-total-title">مبلغ کل سبد خرید</span>
+          <strong>{{ cartStore.totalPrice().toLocaleString() }} تومان</strong>
         </div>
 
         <button class="order-btn" @click="handleOrder">
@@ -154,21 +119,105 @@ function handleOrder() {
 </template>
 
 <style scoped>
-.cart-product-card {
-  border: 1px solid #e9e9e9;
-  border-radius: 16px;
-  overflow: hidden;
-  transition: 0.2s ease;
+.cart-page {
+  max-width: 720px;
 }
 
-.cart-product-card:hover {
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+.cart-title {
+  text-align: center;
+  font-weight: 800;
 }
 
-.cart-product-image {
-  width: 140px;
-  height: 160px;
+.empty-cart {
+  text-align: center;
+  padding: 50px 20px;
+  color: #777;
+  background: #fafafa;
+  border-radius: 20px;
+}
+
+.empty-cart i {
+  font-size: 40px;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.cart-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.cart-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  padding: 24px 20px;
+  background: #fff;
+  border: 1px solid #ececec;
+  border-radius: 20px;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.05);
+  transition: box-shadow 0.2s ease;
+}
+
+.cart-item:hover {
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.09);
+}
+
+.cart-item-image {
+  width: 150px;
+  height: 170px;
   object-fit: cover;
+  border-radius: 16px;
+  margin-bottom: 6px;
+}
+
+.cart-item-name {
+  font-size: 17px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.cart-item-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #666;
+}
+
+.cart-item-meta span {
+  background: #f4f4f4;
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+
+.cart-item-price {
+  margin-top: 4px;
+}
+
+.old-price {
+  font-size: 13px;
+  color: #999;
+  text-decoration: line-through;
+  margin: 0;
+}
+
+.new-price {
+  font-size: 18px;
+  font-weight: 800;
+  color: #111;
+  margin: 0;
+}
+
+.cart-item-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 6px;
 }
 
 .quantity-box {
@@ -176,35 +225,33 @@ function handleOrder() {
   align-items: center;
   gap: 12px;
   border: 1px solid #ddd;
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 5px 8px;
 }
 
 .quantity-box button {
-  width: 30px;
-  height: 30px;
-  padding: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: #111;
+  color: #fff;
+  border-radius: 8px;
+  cursor: pointer;
 }
 
 .quantity-number {
-  min-width: 20px;
+  min-width: 24px;
   text-align: center;
+  font-weight: 700;
 }
+
 .delete-cart-btn {
-  width: 38px;
-  height: 38px;
-  border: 1px solid #e5e5e5;
-  background: white;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #f0d0d0;
+  background: #fff;
   color: #dc3545;
-  border-radius: 8px;
-
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
+  border-radius: 10px;
   font-size: 17px;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -212,55 +259,50 @@ function handleOrder() {
 
 .delete-cart-btn:hover {
   background: #dc3545;
-  color: white;
+  color: #fff;
   border-color: #dc3545;
 }
 
 .cart-summary {
-  margin-top: 30px;
-  padding: 25px 30px;
-
+  margin-top: 12px;
+  padding: 24px;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-
+  gap: 16px;
   background: #fff;
   border: 1px solid #e5e5e5;
-  border-radius: 16px;
-
+  border-radius: 20px;
   box-shadow: 0 5px 20px rgba(0, 0, 0, 0.04);
 }
 
 .cart-total {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 25px;
+  gap: 6px;
 }
 
 .cart-total-title {
-  font-size: 17px;
-  color: #555;
+  font-size: 14px;
+  color: #666;
 }
 
 .cart-total strong {
-  font-size: 23px;
+  font-size: 24px;
   color: #111;
 }
 
 .order-btn {
-  min-width: 180px;
-  padding: 13px 25px;
-
+  width: 100%;
+  max-width: 320px;
+  padding: 14px 25px;
   border: none;
-  border-radius: 10px;
-
+  border-radius: 12px;
   background: #111;
-  color: white;
-
+  color: #fff;
   font-family: inherit;
   font-size: 16px;
-
   cursor: pointer;
   transition: 0.2s ease;
 }
@@ -273,22 +315,29 @@ function handleOrder() {
   margin-left: 8px;
 }
 
-@media (max-width: 768px) {
-  .cart-summary {
-    flex-direction: column;
-    align-items: stretch;
+@media (min-width: 768px) {
+  .cart-item {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    text-align: right;
   }
 
-  .cart-total {
+  .cart-item-meta {
+    justify-content: flex-start;
+  }
+
+  .cart-item-image {
+    margin-bottom: 0;
+  }
+
+  .cart-summary {
+    flex-direction: row;
     justify-content: space-between;
   }
 
-  .cart-total strong {
-    font-size: 19px;
-  }
-
   .order-btn {
-    width: 100%;
+    width: auto;
   }
 }
 </style>
