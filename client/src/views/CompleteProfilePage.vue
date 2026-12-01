@@ -1,19 +1,23 @@
 <template>
   <main class="complete-profile">
     <div class="card">
+      <div class="logo">MONOX</div>
+
+      <div class="icon"><i class="bi bi-person-vcard"></i></div>
+
       <h1>تکمیل اطلاعات</h1>
-      <p class="hint">برای ادامه خرید، لطفاً اطلاعات زیر را وارد کنید.</p>
+      <p class="hint">برای ادامه، لطفاً اطلاعات زیر را وارد کنید.</p>
 
       <form @submit.prevent="handleSubmit">
         <div class="row">
           <div class="field">
             <label for="firstName">نام</label>
-            <input id="firstName" v-model="form.firstName" type="text" />
+            <input id="firstName" v-model="form.firstName" type="text" autocomplete="given-name" />
           </div>
 
           <div class="field">
             <label for="lastName">نام خانوادگی</label>
-            <input id="lastName" v-model="form.lastName" type="text" />
+            <input id="lastName" v-model="form.lastName" type="text" autocomplete="family-name" />
           </div>
         </div>
 
@@ -30,7 +34,14 @@
 
           <div class="field">
             <label for="postalCode">کد پستی</label>
-            <input id="postalCode" v-model="form.postalCode" type="text" inputmode="numeric" />
+            <input
+              id="postalCode"
+              v-model="form.postalCode"
+              type="text"
+              inputmode="numeric"
+              maxlength="10"
+              dir="ltr"
+            />
           </div>
         </div>
 
@@ -95,28 +106,58 @@ function handleSubmit() {
 
 <style scoped>
 .complete-profile {
+  min-height: 100vh;
   display: flex;
+  align-items: center;
   justify-content: center;
-  padding: 40px 16px;
+  padding: 30px 15px;
+  background: linear-gradient(160deg, #f4f4f5, #e9e9ec);
 }
 
 .card {
   width: 100%;
-  max-width: 560px;
+  max-width: 520px;
   background: #fff;
-  border: 1px solid #e5e5e5;
-  border-radius: 12px;
-  padding: 24px;
+  border: none;
+  border-radius: 24px;
+  padding: 36px 32px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+}
+
+.logo {
+  text-align: center;
+  font-weight: 800;
+  letter-spacing: 6px;
+  font-size: 18px;
+  color: #111;
+  margin-bottom: 22px;
+}
+
+.icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #111;
+  color: #fff;
+  border-radius: 18px;
+  font-size: 28px;
 }
 
 h1 {
-  font-size: 1.4rem;
-  margin-bottom: 8px;
+  text-align: center;
+  font-size: 22px;
+  font-weight: 800;
+  margin-bottom: 6px;
 }
 
 .hint {
-  color: #666;
-  margin-bottom: 20px;
+  text-align: center;
+  color: #777;
+  font-size: 14px;
+  margin-bottom: 24px;
 }
 
 .row {
@@ -126,40 +167,76 @@ h1 {
 
 .row .field {
   flex: 1;
+  min-width: 0;
 }
 
 .field {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  margin-bottom: 14px;
+  gap: 8px;
+  margin-bottom: 16px;
 }
 
 .field label {
-  font-size: 0.9rem;
+  font-size: 13px;
+  font-weight: 600;
   color: #333;
 }
 
 .field input,
 .field textarea {
-  padding: 10px;
-  border: 1px solid #ccc;
-  border-radius: 8px;
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  background: #fafafa;
   font: inherit;
+  font-size: 15px;
+  transition: 0.2s;
+}
+
+.field textarea {
+  resize: none;
+}
+
+.field input:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: #111;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.08);
 }
 
 .error {
-  color: #c62828;
+  color: #dc3545;
+  font-size: 13px;
   margin-bottom: 12px;
 }
 
 .submit-btn {
   width: 100%;
-  padding: 12px;
+  padding: 14px;
   background: #111;
   color: #fff;
   border: none;
-  border-radius: 8px;
+  border-radius: 12px;
+  font-size: 16px;
   cursor: pointer;
+  transition: 0.2s;
+}
+
+.submit-btn:hover {
+  background: #333;
+}
+
+@media (max-width: 576px) {
+  .card {
+    padding: 28px 20px;
+  }
+
+  .row {
+    flex-direction: column;
+    gap: 0;
+  }
 }
 </style>
