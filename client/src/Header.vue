@@ -1262,6 +1262,9 @@ onBeforeUnmount(() => {
     font-size: 10px;
     font-weight: 700;
   }
+  :global(body) {
+    padding-bottom: 110px;
+  }
 }
 
 /* ========================= */
