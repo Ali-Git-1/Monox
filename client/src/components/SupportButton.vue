@@ -141,7 +141,8 @@
 @media (max-width: 768px) {
   .support-wrapper {
     right: 18px;
-    bottom: 18px;
+    bottom: 100px; 
+    z-index: 1040;
   }
 
   .support-button {
@@ -153,6 +154,9 @@
   .support-message {
     font-size: 12px;
     padding: 9px 13px;
+    position: absolute;
+    right: 70px;
+    white-space: nowrap;
   }
 }
 </style>

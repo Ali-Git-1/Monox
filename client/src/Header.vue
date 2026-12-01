@@ -11,10 +11,14 @@
       <!-- ========================= -->
 
       <div class="header-main">
+        <!-- Mobile Menu Button (Right Side) -->
+        <button class="mobile-menu-btn" type="button" @click="mobileMenuOpen = !mobileMenuOpen">
+          <i :class="mobileMenuOpen ? 'bi bi-x-lg' : 'bi bi-list'"></i>
+        </button>
+
         <div class="header-logo">
           <router-link to="/" class="logo"> MONOX </router-link>
         </div>
-
         <!-- Search -->
         <div class="search-box">
           <i class="bi bi-search"></i>
@@ -27,7 +31,7 @@
           />
         </div>
 
-        <!-- Actions -->
+        <!-- Actions (Mobile Bottom Bar) -->
         <div class="header-actions">
           <!-- Favorites -->
           <router-link to="/favorites" class="header-icon" title="علاقه‌مندی‌ها">
@@ -62,11 +66,6 @@
             </span>
           </router-link>
         </div>
-
-        <!-- Mobile Menu Button -->
-        <button class="mobile-menu-btn" type="button" @click="mobileMenuOpen = !mobileMenuOpen">
-          <i :class="mobileMenuOpen ? 'bi bi-x-lg' : 'bi bi-list'"></i>
-        </button>
       </div>
 
       <!-- ========================= -->
@@ -78,19 +77,6 @@
       <!-- ========================= -->
 
       <div v-if="mobileMenuOpen" class="mobile-menu">
-        <!-- Mobile Search -->
-
-        <div class="mobile-search">
-          <i class="bi bi-search"></i>
-
-          <input
-            v-model="searchText"
-            type="text"
-            placeholder="جستجوی لباس..."
-            @keyup.enter="handleSearch"
-          />
-        </div>
-
         <!-- Home -->
 
         <router-link to="/" class="mobile-link" @click="mobileMenuOpen = false">
@@ -184,36 +170,6 @@
             </router-link>
           </div>
         </div>
-
-        <div class="mobile-divider"></div>
-
-        <!-- Favorites -->
-
-        <router-link to="/favorites" class="mobile-action" @click="mobileMenuOpen = false">
-          <i class="bi bi-heart"></i>
-
-          علاقه‌مندی‌ها
-        </router-link>
-
-        <!-- Cart -->
-
-        <router-link to="/cart" class="mobile-action" @click="mobileMenuOpen = false">
-          <i class="bi bi-bag"></i>
-
-          سبد خرید
-        </router-link>
-
-        <!-- Account -->
-
-        <router-link
-          :to="isLoggedIn ? '/account' : '/login'"
-          class="mobile-action"
-          @click="mobileMenuOpen = false"
-        >
-          <i class="bi bi-person"></i>
-
-          {{ isLoggedIn ? "حساب کاربری" : "ورود | ثبت نام" }}
-        </router-link>
       </div>
     </header>
   </div>
@@ -456,6 +412,24 @@ onBeforeUnmount(() => {
     transform 0.3s ease;
 }
 
+.mobile-top-row {
+  display: contents;
+}
+
+.mobile-action-text {
+  display: none;
+}
+
+.mobile-menu-btn {
+  display: none;
+  border: none;
+  background: transparent;
+  color: #111;
+  font-size: 24px;
+  padding: 5px;
+  cursor: pointer;
+  line-height: 1;
+}
 /* Logo */
 
 .header-logo {
@@ -847,18 +821,6 @@ onBeforeUnmount(() => {
 
 .mobile-menu-btn {
   display: none;
-
-  border: none;
-
-  background: transparent;
-
-  color: #111;
-
-  font-size: 25px;
-
-  padding: 5px;
-
-  cursor: pointer;
 }
 
 /* ========================= */
@@ -1031,40 +993,178 @@ onBeforeUnmount(() => {
 /* ========================= */
 
 @media (max-width: 767px) {
-  .header-main {
-    min-height: 70px;
-
-    display: flex;
-
-    align-items: center;
-
-    justify-content: space-between;
-
-    padding: 0 18px;
-  }
-
-  .header-logo {
-    order: 2;
-  }
-
-  .logo {
-    font-size: 23px;
-
-    letter-spacing: 4px;
-  }
-
-  .search-box {
-    display: none;
-  }
-
   .header-actions {
-    display: none;
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 400px;
+    padding: 8px 12px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    box-shadow:
+      0 8px 32px rgba(0, 0, 0, 0.12),
+      0 2px 8px rgba(0, 0, 0, 0.08);
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    z-index: 1050;
+    display: flex;
+    gap: 8px;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .header-icon,
+  .login-link,
+  .user-link {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    font-size: 18px;
+    color: #444;
+    text-decoration: none;
+    background: #f1f3f5;
+    padding: 10px 0;
+    border-radius: 16px;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    border: 1px solid transparent;
+  }
+
+  .header-icon:hover,
+  .login-link:hover,
+  .user-link:hover {
+    background: #e9ecef;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    color: #111;
+    border-color: #dee2e6;
+  }
+
+  .header-icon:active,
+  .login-link:active,
+  .user-link:active {
+    transform: translateY(1px) scale(0.96);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+    background: #dee2e6;
+  }
+
+  .header-icon:hover,
+  .login-link:hover,
+  .user-link:hover {
+    background: #e9ecef;
+  }
+
+  .header-icon i,
+  .login-link i,
+  .user-link i {
+    font-size: 20px;
+  }
+
+  .login-link,
+  .user-link {
+    font-size: 12px;
+    line-height: 1.2;
+  }
+
+  .user-link span {
+    font-size: 11px;
+  }
+
+  .header-icon .mobile-action-text {
+    display: block;
+    font-size: 11px;
+    font-weight: 500;
+    color: #555;
+    margin-top: 0;
+  }
+
+  .icon-badge {
+    top: -2px;
+    right: calc(50% - 18px);
+  }
+  .header-main {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    min-height: auto;
+    margin-top: 30px;
+  }
+
+  .header-main {
+    position: relative;
   }
 
   .mobile-menu-btn {
     display: block;
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    z-index: 10;
+  }
 
-    order: 1;
+  .header-logo {
+    padding-top: 15px;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .logo {
+    font-size: 23px;
+    letter-spacing: 4px;
+  }
+
+  .search-box {
+    display: flex;
+    width: calc(100% - 36px);
+    margin: 10px 18px;
+    height: 40px;
+    border-radius: 10px;
+    padding: 0 10px;
+  }
+  .search-box input {
+    font-size: 12px;
+  }
+
+  .header-actions {
+    display: flex;
+    justify-content: space-around;
+    width: 100%;
+    padding: 10px 0;
+    border-top: 1px solid #eee;
+    background: #fafafa;
+  }
+
+  .header-icon,
+  .login-link,
+  .user-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    font-size: 18px;
+  }
+
+  .login-link,
+  .user-link {
+    font-size: 12px;
+    line-height: 1.4;
+    white-space: normal;
+    text-align: center;
+  }
+  .user-link span {
+    font-size: 11px;
+  }
+
+  .header-actions > * {
+    flex: 1;
   }
 
   .desktop-nav {
@@ -1073,18 +1173,23 @@ onBeforeUnmount(() => {
 
   .mobile-menu {
     display: block;
-
     background: #fff;
-
     padding: 12px 22px 25px;
-
     border-top: 1px solid #eee;
-
     box-shadow: 0 15px 35px rgba(0, 0, 0, 0.07);
   }
 
   .top-bar {
     font-size: 11px;
+  }
+
+  .top-bar.banner-hidden {
+    opacity: 0;
+    height: 0;
+    padding: 0 !important;
+    margin: 0;
+    overflow: hidden;
+    transform: translateY(-100%);
   }
 }
 
@@ -1093,12 +1198,24 @@ onBeforeUnmount(() => {
 /* ========================= */
 
 @media (max-width: 400px) {
-  .header-main {
-    padding: 0 14px;
+  .mobile-top-row {
+    padding: 10px 14px;
+    gap: 8px;
   }
 
   .logo {
     font-size: 20px;
+  }
+
+  .search-box {
+    height: 36px;
+  }
+  .search-box input {
+    font-size: 11px;
+  }
+
+  .header-actions {
+    padding: 8px 14px 10px;
   }
 
   .mobile-menu {

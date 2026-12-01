@@ -61,7 +61,7 @@ function backToPhone() {
       <h2>ورود به حساب</h2>
 
       <div class="alert alert-info small mb-4">
-        <strong>حساب نمایشی:</strong><br />
+        <strong>حساب دمو : </strong><br />
         شماره: <span dir="ltr">09120000000</span><br />
         کد: <span dir="ltr">123456</span>
       </div>
