@@ -72,8 +72,11 @@ const routes: RouteRecordRaw[] = [
 const router = createRouter({
   history: createWebHashHistory(),
   routes,
-  scrollBehavior() {
-    return { top: 0, behavior: "smooth" };
+  scrollBehavior(to) {
+    if (to.hash) {
+      return { el: to.hash, top: 90, behavior: "smooth" };
+    }
+    return { top: 0, left: 0, behavior: "instant" };
   },
 });
 

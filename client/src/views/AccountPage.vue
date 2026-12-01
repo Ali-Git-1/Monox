@@ -97,7 +97,7 @@ function handleIncreaseWallet() {
         </router-link>
       </div>
 
-      <div class="wallet-card mb-4">
+      <div class="wallet-card mb-4" id="wallet">
         <div class="wallet-icon">
           <i class="bi bi-wallet2"></i>
         </div>

@@ -36,6 +36,8 @@ function handleOrder() {
 
   if (walletStore.balance < totalPrice) {
     alert("موجودی کیف پول شما برای این سفارش کافی نیست.");
+    router.push({ path: "/account", hash: "#wallet" });
+
     return;
   }
 
@@ -43,6 +45,8 @@ function handleOrder() {
 
   if (!paymentSuccessful) {
     alert("موجودی کیف پول شما کافی نیست.");
+    router.push({ path: "/account", hash: "#wallet" });
+
     return;
   }
 
