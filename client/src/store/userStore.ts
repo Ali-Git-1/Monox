@@ -1,11 +1,26 @@
 import { defineStore } from "pinia";
 import { ref } from "vue";
 
+export interface Address {
+  street: string;
+  city: string;
+  postalCode: string;
+}
+
 export interface User {
   id: string;
   phone: string;
   name: string;
+  firstName?: string;
+  lastName?: string;
+  address?: Address;
   balance: number;
+}
+
+export interface ProfileInput {
+  firstName: string;
+  lastName: string;
+  address: Address;
 }
 
 export const useUserStore = defineStore("user", () => {
@@ -24,6 +39,23 @@ export const useUserStore = defineStore("user", () => {
     localStorage.removeItem("token");
   }
 
+  function updateProfile(data: ProfileInput) {
+    if (!currentUser.value) return;
+
+    const firstName = data.firstName.trim();
+    const lastName = data.lastName.trim();
+
+    currentUser.value = {
+      ...currentUser.value,
+      firstName,
+      lastName,
+      name: `${firstName} ${lastName}`,
+      address: data.address,
+    };
+
+    localStorage.setItem("currentUser", JSON.stringify(currentUser.value));
+  }
+
   function isLoggedIn(): boolean {
     return currentUser.value !== null;
   }
@@ -33,5 +65,6 @@ export const useUserStore = defineStore("user", () => {
     login,
     logout,
     isLoggedIn,
+    updateProfile,
   };
 });

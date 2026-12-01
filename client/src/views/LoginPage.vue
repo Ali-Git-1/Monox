@@ -45,7 +45,7 @@ function verifyOtp() {
   cartStore.loadCart();
   favoritesStore.loadFavorites();
   loading.value = false;
-  router.push("/");
+  router.push(userStore.currentUser?.firstName ? "/" : "/complete-profile");
 }
 
 function backToPhone() {

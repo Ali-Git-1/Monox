@@ -11,7 +11,7 @@ const cartStore = useCartStore();
 const favoritesStore = useFavoritesStore();
 
 const showHeader = computed(() => {
-  return route.path !== "/login" && route.path !== "/signup";
+  return route.path !== "/login" && route.path !== "/signup" && !route.meta.hideHeader;
 });
 
 onMounted(() => {

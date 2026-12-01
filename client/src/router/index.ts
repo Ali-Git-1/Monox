@@ -9,11 +9,15 @@ import AccountPage from "@/views/AccountPage.vue";
 import CartPage from "@/views/CartPage.vue";
 import FavoritesPage from "@/views/FavoritesPage.vue";
 import OrdersPage from "@/views/OrdersPage.vue";
+import CompleteProfilePage from "@/views/CompleteProfilePage.vue";
+import { useUserStore } from "@/store/userStore";
 
 declare module "vue-router" {
   interface RouteMeta {
     title?: string;
     requiresAuth?: boolean;
+    requiresProfile?: boolean;
+    hideHeader?: boolean;
   }
 }
 
@@ -32,17 +36,28 @@ const routes: RouteRecordRaw[] = [
   { path: "/product/:id", component: ProductDetail, meta: { title: "Monox | جزئیات محصول" } },
   { path: "/login", component: LoginPage, meta: { title: "Monox | ورود" } },
   { path: "/signup", component: SignupPage, meta: { title: "Monox | ثبت نام" } },
+  {
+    path: "/complete-profile",
+    component: CompleteProfilePage,
+    meta: { title: "Monox | تکمیل اطلاعات", requiresAuth: true, hideHeader: true },
+  },
   { path: "/account", component: AccountPage, meta: { title: "Monox | حساب کاربری" } },
-  { path: "/cart", component: CartPage, meta: { title: "Monox | سبد خرید" } },
+
+  {
+    path: "/cart",
+    component: CartPage,
+    meta: { title: "Monox | سبد خرید", requiresProfile: true },
+  },
+
   {
     path: "/favorites",
     component: FavoritesPage,
-    meta: { title: "Monox | علاقه‌مندی‌های من", requiresAuth: true },
+    meta: { title: "Monox | علاقه‌مندی‌های من", requiresAuth: true, requiresProfile: true },
   },
   {
     path: "/orders",
     component: OrdersPage,
-    meta: { title: "Monox | سفارش‌های من", requiresAuth: true },
+    meta: { title: "Monox | سفارش‌های من", requiresAuth: true, requiresProfile: true },
   },
   { path: "/products/simple", component: ProductsPage, meta: { title: "Monox | لباس‌های ساده" } },
   {
@@ -67,10 +82,20 @@ router.afterEach((to) => {
 });
 
 router.beforeEach((to) => {
-  const user = localStorage.getItem("currentUser");
+  const userStore = useUserStore();
+  const loggedIn = userStore.isLoggedIn();
+  const profileDone = !!userStore.currentUser?.firstName;
 
-  if (to.meta.requiresAuth && !user) {
+  if (to.meta.requiresAuth && !loggedIn) {
     return "/login";
+  }
+
+  if (loggedIn && to.meta.requiresProfile && !profileDone) {
+    return "/complete-profile";
+  }
+
+  if (to.path === "/complete-profile" && profileDone) {
+    return "/account";
   }
 });
 
