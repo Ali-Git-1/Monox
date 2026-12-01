@@ -217,7 +217,7 @@
       </div>
     </header>
   </div>
-  <nav class="desktop-nav">
+  <nav class="desktop-nav" :class="{ 'nav-hidden': navHidden }">
     <router-link to="/" class="nav-link" exact-active-class="active"> صفحه اصلی </router-link>
 
     <!-- ساده -->
@@ -331,7 +331,8 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed } from "vue";
+import { ref, computed, onMounted, onBeforeUnmount } from "vue";
+
 import { useRouter } from "vue-router";
 
 import { useUserStore } from "./store/userStore";
@@ -374,6 +375,33 @@ const mobileMenuOpen = ref(false);
 const mobileSimpleOpen = ref(false);
 const mobileFormalOpen = ref(false);
 const mobileSportOpen = ref(false);
+/* Hide header elements on scroll down, show on scroll up */
+
+const navHidden = ref(false);
+let lastScrollY = 0;
+
+function handleScroll() {
+  const currentScrollY = window.scrollY;
+
+  if (currentScrollY <= 10) {
+    navHidden.value = false;
+  } else if (currentScrollY > lastScrollY + 2) {
+    navHidden.value = true;
+  } else if (currentScrollY < lastScrollY - 2) {
+    navHidden.value = false;
+  }
+
+  lastScrollY = currentScrollY;
+}
+
+onMounted(() => {
+  lastScrollY = window.scrollY;
+  window.addEventListener("scroll", handleScroll, { passive: true });
+});
+
+onBeforeUnmount(() => {
+  window.removeEventListener("scroll", handleScroll);
+});
 </script>
 
 <style scoped>
@@ -591,6 +619,10 @@ const mobileSportOpen = ref(false);
 /* ========================= */
 
 .desktop-nav {
+  position: sticky;
+  top: 80px;
+  z-index: 999;
+
   min-height: 58px;
 
   display: flex;
@@ -600,10 +632,17 @@ const mobileSportOpen = ref(false);
   gap: 38px;
 
   border-top: 1px solid #f1f1f1;
-
   background: #fff;
-
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+
+  transition:
+    transform 0.2s ease,
+    opacity 0.2s ease;
+}
+.desktop-nav.nav-hidden {
+  transform: translateY(-100%);
+  opacity: 0;
+  pointer-events: none;
 }
 
 .nav-link {
