@@ -1,7 +1,7 @@
 <template>
   <section class="categories">
     <router-link to="/products/upper-body" class="card top">
-      <img src="../assets/images/topwear.png" />
+      <img src="../assets/images/topwear.webp" />
 
       <div class="card-content">
         <h2>بالا تنه</h2>
@@ -9,7 +9,7 @@
     </router-link>
 
     <router-link to="/products/bottom-body" class="card bottom">
-      <img src="../assets/images/bottomwear.png" />
+      <img src="../assets/images/bottomwear.webp" />
 
       <div class="card-content">
         <h2>پایین تنه</h2>
