@@ -1,15 +1,29 @@
 import type { Product } from "@/types/product";
 
-const API_BASE = (import.meta.env.VITE_API_URL ?? "").replace(/\/$/, "");
+const BASE = import.meta.env.BASE_URL;
+
+let cache: Promise<Product[]> | null = null;
+
+function loadAll(): Promise<Product[]> {
+  if (!cache) {
+    cache = fetch(`${BASE}products.json`).then((res) => {
+      if (!res.ok) {
+        cache = null;
+        throw new Error(`Failed to load products: ${res.status}`);
+      }
+      return res.json() as Promise<Product[]>;
+    });
+  }
+  return cache;
+}
 
 export async function getProducts(): Promise<Product[]> {
-  const res = await fetch(`${API_BASE}/api/products`);
-  if (!res.ok) throw new Error(`Failed to load products: ${res.status}`);
-  return res.json();
+  return loadAll();
 }
 
 export async function getProduct(id: number): Promise<Product> {
-  const res = await fetch(`${API_BASE}/api/products/${id}`);
-  if (!res.ok) throw new Error(`Failed to load product: ${res.status}`);
-  return res.json();
+  const all = await loadAll();
+  const found = all.find((p) => p.id === id);
+  if (!found) throw new Error("Product not found");
+  return found;
 }
