@@ -62,7 +62,8 @@
 
           <!-- Account -->
           <router-link v-if="!isLoggedIn" to="/login" class="login-link" active-class="active">
-            ورود | ثبت نام
+            <i class="bi bi-person"></i>
+            <span>ورود | ثبت نام</span>
           </router-link>
 
           <router-link v-else to="/account" class="user-link" active-class="active">
@@ -1295,6 +1296,84 @@ onBeforeUnmount(() => {
   .mobile-menu {
     padding-left: 18px;
     padding-right: 18px;
+  }
+}
+@media (min-width: 768px) {
+  .header-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .header-icon {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #f4f4f5;
+    color: #111;
+    font-size: 19px;
+    text-decoration: none;
+    transition: 0.2s ease;
+  }
+
+  .header-icon:hover,
+  .header-icon.active {
+    background: #111;
+    color: #fff;
+  }
+
+  .icon-badge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e11d48;
+    color: #fff;
+    border: 2px solid #fff;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 700;
+  }
+
+  .login-link,
+  .user-link {
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 18px;
+    margin-right: 6px;
+    border-radius: 999px;
+    background: #111;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: 0.2s ease;
+  }
+
+  .login-link i,
+  .user-link i {
+    font-size: 16px;
+  }
+
+  .login-link:hover,
+  .user-link:hover,
+  .login-link.active,
+  .user-link.active {
+    background: #333;
+    color: #fff;
   }
 }
 </style>
