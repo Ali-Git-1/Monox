@@ -1,216 +1,222 @@
 <template>
-  <header class="header">
-    <!-- Top Bar -->
-    <div class="top-bar bg-dark text-white text-center py-2">
-      ارسال رایگان برای سفارش‌های بالای ۲ میلیون تومان
-    </div>
-
-    <!-- ========================= -->
-    <!-- Desktop / Main Header -->
-    <!-- ========================= -->
-
-    <div class="header-main">
-      <div class="header-logo">
-        <router-link to="/" class="logo"> MONOX </router-link>
+  <div class="site-header">
+    <header class="header">
+      <!-- Top Bar -->
+      <div class="top-bar bg-dark text-white text-center py-2">
+        ارسال رایگان برای سفارش‌های بالای ۲ میلیون تومان
       </div>
 
-      <!-- Search -->
-      <div class="search-box">
-        <i class="bi bi-search"></i>
+      <!-- ========================= -->
+      <!-- Desktop / Main Header -->
+      <!-- ========================= -->
 
-        <input
-          v-model="searchText"
-          type="text"
-          placeholder="لباس مورد نظر را سرچ کن و Enter رو بزن..."
-          @keyup.enter="handleSearch"
-        />
+      <div class="header-main">
+        <div class="header-logo">
+          <router-link to="/" class="logo"> MONOX </router-link>
+        </div>
+
+        <!-- Search -->
+        <div class="search-box">
+          <i class="bi bi-search"></i>
+
+          <input
+            v-model="searchText"
+            type="text"
+            placeholder="لباس مورد نظر را سرچ کن و Enter رو بزن..."
+            @keyup.enter="handleSearch"
+          />
+        </div>
+
+        <!-- Actions -->
+        <div class="header-actions">
+          <!-- Favorites -->
+          <router-link to="/favorites" class="header-icon" title="علاقه‌مندی‌ها">
+            <i
+              :class="favoritesStore.favorites.length > 0 ? 'bi bi-heart-fill' : 'bi bi-heart'"
+            ></i>
+
+            <span v-if="favoritesStore.favorites.length > 0" class="icon-badge">
+              {{ favoritesStore.favorites.length }}
+            </span>
+          </router-link>
+
+          <!-- Cart -->
+          <router-link to="/cart" class="header-icon" title="سبد خرید">
+            <i class="bi bi-bag"></i>
+
+            <span v-if="cartStore.totalItems() > 0" class="icon-badge">
+              {{ cartStore.totalItems() }}
+            </span>
+          </router-link>
+
+          <!-- Account -->
+          <router-link v-if="!isLoggedIn" to="/login" class="login-link">
+            ورود | ثبت نام
+          </router-link>
+
+          <router-link v-else to="/account" class="user-link">
+            <i class="bi bi-person"></i>
+
+            <span>
+              {{ userStore.currentUser?.name || userStore.currentUser?.phone }}
+            </span>
+          </router-link>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button class="mobile-menu-btn" type="button" @click="mobileMenuOpen = !mobileMenuOpen">
+          <i :class="mobileMenuOpen ? 'bi bi-x-lg' : 'bi bi-list'"></i>
+        </button>
       </div>
 
-      <!-- Actions -->
-      <div class="header-actions">
+      <!-- ========================= -->
+      <!-- Desktop Navigation -->
+      <!-- ========================= -->
+
+      <!-- ========================= -->
+      <!-- Mobile Menu -->
+      <!-- ========================= -->
+
+      <div v-if="mobileMenuOpen" class="mobile-menu">
+        <!-- Mobile Search -->
+
+        <div class="mobile-search">
+          <i class="bi bi-search"></i>
+
+          <input
+            v-model="searchText"
+            type="text"
+            placeholder="جستجوی لباس..."
+            @keyup.enter="handleSearch"
+          />
+        </div>
+
+        <!-- Home -->
+
+        <router-link to="/" class="mobile-link" @click="mobileMenuOpen = false">
+          صفحه اصلی
+        </router-link>
+
+        <!-- Simple -->
+
+        <div class="mobile-category">
+          <button class="mobile-category-btn" @click="mobileSimpleOpen = !mobileSimpleOpen">
+            <span>ساده</span>
+
+            <i :class="mobileSimpleOpen ? 'bi bi-chevron-up' : 'bi bi-chevron-down'"></i>
+          </button>
+
+          <div v-if="mobileSimpleOpen" class="mobile-submenu">
+            <router-link to="/products/simple" @click="mobileMenuOpen = false">
+              همه محصولات ساده
+            </router-link>
+
+            <router-link to="/products/simple" @click="mobileMenuOpen = false"> تیشرت </router-link>
+
+            <router-link to="/products/simple" @click="mobileMenuOpen = false">
+              پیراهن
+            </router-link>
+
+            <router-link to="/products/simple" @click="mobileMenuOpen = false">
+              هودی و سویشرت
+            </router-link>
+          </div>
+        </div>
+
+        <!-- Formal -->
+
+        <div class="mobile-category">
+          <button class="mobile-category-btn" @click="mobileFormalOpen = !mobileFormalOpen">
+            <span>شیک و مجلسی</span>
+
+            <i :class="mobileFormalOpen ? 'bi bi-chevron-up' : 'bi bi-chevron-down'"></i>
+          </button>
+
+          <div v-if="mobileFormalOpen" class="mobile-submenu">
+            <router-link to="/products/formal" @click="mobileMenuOpen = false">
+              همه محصولات رسمی
+            </router-link>
+
+            <router-link to="/products/formal" @click="mobileMenuOpen = false">
+              کت و شلوار
+            </router-link>
+
+            <router-link to="/products/formal" @click="mobileMenuOpen = false"> کت تک </router-link>
+
+            <router-link to="/products/formal" @click="mobileMenuOpen = false">
+              پیراهن رسمی
+            </router-link>
+
+            <router-link to="/products/formal" @click="mobileMenuOpen = false">
+              شلوار پارچه‌ای
+            </router-link>
+          </div>
+        </div>
+
+        <!-- Sport -->
+
+        <div class="mobile-category">
+          <button class="mobile-category-btn" @click="mobileSportOpen = !mobileSportOpen">
+            <span>ورزشی</span>
+
+            <i :class="mobileSportOpen ? 'bi bi-chevron-up' : 'bi bi-chevron-down'"></i>
+          </button>
+
+          <div v-if="mobileSportOpen" class="mobile-submenu">
+            <router-link to="/products/sport" @click="mobileMenuOpen = false">
+              همه محصولات ورزشی
+            </router-link>
+
+            <router-link to="/products/sport" @click="mobileMenuOpen = false">
+              تیشرت ورزشی
+            </router-link>
+
+            <router-link to="/products/sport" @click="mobileMenuOpen = false">
+              هودی و سویشرت
+            </router-link>
+
+            <router-link to="/products/sport" @click="mobileMenuOpen = false">
+              شلوار ورزشی
+            </router-link>
+
+            <router-link to="/products/sport" @click="mobileMenuOpen = false">
+              شلوارک ورزشی
+            </router-link>
+          </div>
+        </div>
+
+        <div class="mobile-divider"></div>
+
         <!-- Favorites -->
-        <router-link to="/favorites" class="header-icon" title="علاقه‌مندی‌ها">
-          <i :class="favoritesStore.favorites.length > 0 ? 'bi bi-heart-fill' : 'bi bi-heart'"></i>
 
-          <span v-if="favoritesStore.favorites.length > 0" class="icon-badge">
-            {{ favoritesStore.favorites.length }}
-          </span>
+        <router-link to="/favorites" class="mobile-action" @click="mobileMenuOpen = false">
+          <i class="bi bi-heart"></i>
+
+          علاقه‌مندی‌ها
         </router-link>
 
         <!-- Cart -->
-        <router-link to="/cart" class="header-icon" title="سبد خرید">
+
+        <router-link to="/cart" class="mobile-action" @click="mobileMenuOpen = false">
           <i class="bi bi-bag"></i>
 
-          <span v-if="cartStore.totalItems() > 0" class="icon-badge">
-            {{ cartStore.totalItems() }}
-          </span>
+          سبد خرید
         </router-link>
 
         <!-- Account -->
-        <router-link v-if="!isLoggedIn" to="/login" class="login-link">
-          ورود | ثبت نام
-        </router-link>
 
-        <router-link v-else to="/account" class="user-link">
+        <router-link
+          :to="isLoggedIn ? '/account' : '/login'"
+          class="mobile-action"
+          @click="mobileMenuOpen = false"
+        >
           <i class="bi bi-person"></i>
 
-          <span>
-            {{ userStore.currentUser?.name || userStore.currentUser?.phone }}
-          </span>
+          {{ isLoggedIn ? "حساب کاربری" : "ورود | ثبت نام" }}
         </router-link>
       </div>
-
-      <!-- Mobile Menu Button -->
-      <button class="mobile-menu-btn" type="button" @click="mobileMenuOpen = !mobileMenuOpen">
-        <i :class="mobileMenuOpen ? 'bi bi-x-lg' : 'bi bi-list'"></i>
-      </button>
-    </div>
-
-    <!-- ========================= -->
-    <!-- Desktop Navigation -->
-    <!-- ========================= -->
-
-    <!-- ========================= -->
-    <!-- Mobile Menu -->
-    <!-- ========================= -->
-
-    <div v-if="mobileMenuOpen" class="mobile-menu">
-      <!-- Mobile Search -->
-
-      <div class="mobile-search">
-        <i class="bi bi-search"></i>
-
-        <input
-          v-model="searchText"
-          type="text"
-          placeholder="جستجوی لباس..."
-          @keyup.enter="handleSearch"
-        />
-      </div>
-
-      <!-- Home -->
-
-      <router-link to="/" class="mobile-link" @click="mobileMenuOpen = false">
-        صفحه اصلی
-      </router-link>
-
-      <!-- Simple -->
-
-      <div class="mobile-category">
-        <button class="mobile-category-btn" @click="mobileSimpleOpen = !mobileSimpleOpen">
-          <span>ساده</span>
-
-          <i :class="mobileSimpleOpen ? 'bi bi-chevron-up' : 'bi bi-chevron-down'"></i>
-        </button>
-
-        <div v-if="mobileSimpleOpen" class="mobile-submenu">
-          <router-link to="/products/simple" @click="mobileMenuOpen = false">
-            همه محصولات ساده
-          </router-link>
-
-          <router-link to="/products/simple" @click="mobileMenuOpen = false"> تیشرت </router-link>
-
-          <router-link to="/products/simple" @click="mobileMenuOpen = false"> پیراهن </router-link>
-
-          <router-link to="/products/simple" @click="mobileMenuOpen = false">
-            هودی و سویشرت
-          </router-link>
-        </div>
-      </div>
-
-      <!-- Formal -->
-
-      <div class="mobile-category">
-        <button class="mobile-category-btn" @click="mobileFormalOpen = !mobileFormalOpen">
-          <span>شیک و مجلسی</span>
-
-          <i :class="mobileFormalOpen ? 'bi bi-chevron-up' : 'bi bi-chevron-down'"></i>
-        </button>
-
-        <div v-if="mobileFormalOpen" class="mobile-submenu">
-          <router-link to="/products/formal" @click="mobileMenuOpen = false">
-            همه محصولات رسمی
-          </router-link>
-
-          <router-link to="/products/formal" @click="mobileMenuOpen = false">
-            کت و شلوار
-          </router-link>
-
-          <router-link to="/products/formal" @click="mobileMenuOpen = false"> کت تک </router-link>
-
-          <router-link to="/products/formal" @click="mobileMenuOpen = false">
-            پیراهن رسمی
-          </router-link>
-
-          <router-link to="/products/formal" @click="mobileMenuOpen = false">
-            شلوار پارچه‌ای
-          </router-link>
-        </div>
-      </div>
-
-      <!-- Sport -->
-
-      <div class="mobile-category">
-        <button class="mobile-category-btn" @click="mobileSportOpen = !mobileSportOpen">
-          <span>ورزشی</span>
-
-          <i :class="mobileSportOpen ? 'bi bi-chevron-up' : 'bi bi-chevron-down'"></i>
-        </button>
-
-        <div v-if="mobileSportOpen" class="mobile-submenu">
-          <router-link to="/products/sport" @click="mobileMenuOpen = false">
-            همه محصولات ورزشی
-          </router-link>
-
-          <router-link to="/products/sport" @click="mobileMenuOpen = false">
-            تیشرت ورزشی
-          </router-link>
-
-          <router-link to="/products/sport" @click="mobileMenuOpen = false">
-            هودی و سویشرت
-          </router-link>
-
-          <router-link to="/products/sport" @click="mobileMenuOpen = false">
-            شلوار ورزشی
-          </router-link>
-
-          <router-link to="/products/sport" @click="mobileMenuOpen = false">
-            شلوارک ورزشی
-          </router-link>
-        </div>
-      </div>
-
-      <div class="mobile-divider"></div>
-
-      <!-- Favorites -->
-
-      <router-link to="/favorites" class="mobile-action" @click="mobileMenuOpen = false">
-        <i class="bi bi-heart"></i>
-
-        علاقه‌مندی‌ها
-      </router-link>
-
-      <!-- Cart -->
-
-      <router-link to="/cart" class="mobile-action" @click="mobileMenuOpen = false">
-        <i class="bi bi-bag"></i>
-
-        سبد خرید
-      </router-link>
-
-      <!-- Account -->
-
-      <router-link
-        :to="isLoggedIn ? '/account' : '/login'"
-        class="mobile-action"
-        @click="mobileMenuOpen = false"
-      >
-        <i class="bi bi-person"></i>
-
-        {{ isLoggedIn ? "حساب کاربری" : "ورود | ثبت نام" }}
-      </router-link>
-    </div>
-  </header>
+    </header>
+  </div>
   <nav class="desktop-nav">
     <router-link to="/" class="nav-link" exact-active-class="active"> صفحه اصلی </router-link>
 
@@ -375,11 +381,14 @@ const mobileSportOpen = ref(false);
 /* Header */
 /* ========================= */
 
+.site-header {
+  position: sticky;
+  top: -53px;
+  z-index: 1000;
+}
 .header {
   width: 100%;
   background: #fff;
-  position: relative;
-  z-index: 1000;
 }
 
 /* ========================= */
@@ -592,12 +601,7 @@ const mobileSportOpen = ref(false);
 
   border-top: 1px solid #f1f1f1;
 
-  position: sticky;
-  top: 0;
-
   background: #fff;
-
-  z-index: 2000;
 
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
 }
