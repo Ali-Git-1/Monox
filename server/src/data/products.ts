@@ -12,7 +12,7 @@ export const products: Product[] = [
     size: ["S", "M", "L", "XL"],
     price: 480000,
     discount: 15,
-    image: "product1.png",
+    image: "product1.webp",
   },
 
   {
@@ -26,7 +26,7 @@ export const products: Product[] = [
     size: ["M", "L", "XL"],
     price: 890000,
     discount: 0,
-    image: "product2.png",
+    image: "product2.webp",
   },
 
   {
@@ -40,7 +40,7 @@ export const products: Product[] = [
     size: ["S", "M", "L", "XL"],
     price: 1350000,
     discount: 20,
-    image: "product3.png",
+    image: "product3.webp",
   },
 
   {
@@ -54,7 +54,7 @@ export const products: Product[] = [
     size: ["M", "L", "XL"],
     price: 620000,
     discount: 10,
-    image: "product4.png",
+    image: "product4.webp",
   },
 
   {
@@ -68,7 +68,7 @@ export const products: Product[] = [
     size: ["M", "L", "XL"],
     price: 1150000,
     discount: 0,
-    image: "product5.png",
+    image: "product5.webp",
   },
 
   {
@@ -82,7 +82,7 @@ export const products: Product[] = [
     size: ["S", "M", "L"],
     price: 1280000,
     discount: 25,
-    image: "product6.png",
+    image: "product6.webp",
   },
 
   {
@@ -96,7 +96,7 @@ export const products: Product[] = [
     size: ["M", "L", "XL"],
     price: 980000,
     discount: 10,
-    image: "product7.png",
+    image: "product7.webp",
   },
 
   {
@@ -110,7 +110,7 @@ export const products: Product[] = [
     size: ["L", "XL"],
     price: 2450000,
     discount: 30,
-    image: "product8.png",
+    image: "product8.webp",
   },
 
   {
@@ -124,7 +124,7 @@ export const products: Product[] = [
     size: ["S", "M", "L"],
     price: 520000,
     discount: 0,
-    image: "product9.png",
+    image: "product9.webp",
   },
 
   {
@@ -138,7 +138,7 @@ export const products: Product[] = [
     size: ["M", "L", "XL"],
     price: 2890000,
     discount: 15,
-    image: "product10.png",
+    image: "product10.webp",
   },
 
   {
@@ -152,7 +152,7 @@ export const products: Product[] = [
     size: ["S", "M", "L", "XL"],
     price: 790000,
     discount: 0,
-    image: "product11.png",
+    image: "product11.webp",
   },
 
   {
@@ -166,7 +166,7 @@ export const products: Product[] = [
     size: ["M", "L", "XL"],
     price: 940000,
     discount: 20,
-    image: "product12.png",
+    image: "product12.webp",
   },
 
   {
@@ -180,7 +180,7 @@ export const products: Product[] = [
     size: ["S", "M", "L"],
     price: 610000,
     discount: 5,
-    image: "product13.png",
+    image: "product13.webp",
   },
 
   {
@@ -194,7 +194,7 @@ export const products: Product[] = [
     size: ["M", "L"],
     price: 870000,
     discount: 0,
-    image: "product14.png",
+    image: "product14.webp",
   },
 
   {
@@ -208,7 +208,7 @@ export const products: Product[] = [
     size: ["M", "L", "XL"],
     price: 1420000,
     discount: 18,
-    image: "product15.png",
+    image: "product15.webp",
   },
 
   {
@@ -222,7 +222,7 @@ export const products: Product[] = [
     size: ["S", "M", "L", "XL"],
     price: 450000,
     discount: 0,
-    image: "product16.png",
+    image: "product16.webp",
   },
 
   {
@@ -236,7 +236,7 @@ export const products: Product[] = [
     size: ["M", "L", "XL"],
     price: 3600000,
     discount: 22,
-    image: "product17.png",
+    image: "product17.webp",
   },
 
   {
@@ -250,7 +250,7 @@ export const products: Product[] = [
     size: ["S", "M", "L"],
     price: 760000,
     discount: 0,
-    image: "product18.png",
+    image: "product18.webp",
   },
 
   {
@@ -264,7 +264,7 @@ export const products: Product[] = [
     size: ["M", "L", "XL"],
     price: 1290000,
     discount: 12,
-    image: "product19.png",
+    image: "product19.webp",
   },
 
   {
@@ -278,7 +278,7 @@ export const products: Product[] = [
     size: ["S", "M", "L", "XL"],
     price: 1100000,
     discount: 0,
-    image: "product20.png",
+    image: "product20.webp",
   },
 
   {
@@ -292,7 +292,7 @@ export const products: Product[] = [
     size: ["30", "32", "34", "36"],
     price: 1650000,
     discount: 15,
-    image: "product21.png",
+    image: "product21.webp",
   },
 
   {
@@ -306,7 +306,7 @@ export const products: Product[] = [
     size: ["31", "32", "33", "34"],
     price: 1120000,
     discount: 0,
-    image: "product22.png",
+    image: "product22.webp",
   },
 
   {
@@ -320,7 +320,7 @@ export const products: Product[] = [
     size: ["S", "M", "L", "XL"],
     price: 980000,
     discount: 20,
-    image: "product23.png",
+    image: "product23.webp",
   },
 
   {
@@ -334,7 +334,7 @@ export const products: Product[] = [
     size: ["30", "32", "34", "36"],
     price: 1380000,
     discount: 10,
-    image: "product24.png",
+    image: "product24.webp",
   },
 
   {
@@ -348,7 +348,7 @@ export const products: Product[] = [
     size: ["M", "L", "XL"],
     price: 650000,
     discount: 0,
-    image: "product25.png",
+    image: "product25.webp",
   },
 
   {
@@ -362,7 +362,7 @@ export const products: Product[] = [
     size: ["30", "32", "34"],
     price: 1780000,
     discount: 25,
-    image: "product26.png",
+    image: "product26.webp",
   },
 
   {
@@ -376,7 +376,7 @@ export const products: Product[] = [
     size: ["32", "34", "36"],
     price: 1450000,
     discount: 0,
-    image: "product27.png",
+    image: "product27.webp",
   },
 
   {
@@ -390,7 +390,7 @@ export const products: Product[] = [
     size: ["S", "M", "L", "XL"],
     price: 890000,
     discount: 15,
-    image: "product28.png",
+    image: "product28.webp",
   },
 
   {
@@ -404,7 +404,7 @@ export const products: Product[] = [
     size: ["M", "L", "XL"],
     price: 520000,
     discount: 0,
-    image: "product29.png",
+    image: "product29.webp",
   },
 
   {
@@ -418,7 +418,7 @@ export const products: Product[] = [
     size: ["30", "32", "34", "36"],
     price: 1190000,
     discount: 10,
-    image: "product30.png",
+    image: "product30.webp",
   },
 
   {
@@ -432,7 +432,7 @@ export const products: Product[] = [
     size: ["31", "32", "33", "34"],
     price: 1590000,
     discount: 0,
-    image: "product31.png",
+    image: "product31.webp",
   },
 
   {
@@ -446,7 +446,7 @@ export const products: Product[] = [
     size: ["M", "L", "XL"],
     price: 930000,
     discount: 18,
-    image: "product32.png",
+    image: "product32.webp",
   },
 
   {
@@ -460,7 +460,7 @@ export const products: Product[] = [
     size: ["S", "M", "L", "XL"],
     price: 1260000,
     discount: 0,
-    image: "product33.png",
+    image: "product33.webp",
   },
 
   {
@@ -474,7 +474,7 @@ export const products: Product[] = [
     size: ["32", "34", "36"],
     price: 1690000,
     discount: 30,
-    image: "product34.png",
+    image: "product34.webp",
   },
 
   {
@@ -488,7 +488,7 @@ export const products: Product[] = [
     size: ["S", "M", "L", "XL"],
     price: 430000,
     discount: 0,
-    image: "product35.png",
+    image: "product35.webp",
   },
 ];
 

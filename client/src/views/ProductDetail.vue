@@ -216,9 +216,20 @@ watch(() => route.params.id, loadProduct, { immediate: true });
 function formatPrice(price: number) {
   return price.toLocaleString("fa-IR");
 }
-function resolveImage(image: string) {
-  return new URL(`../assets/Images Products/${image}`, import.meta.url).href;
-}
+const imageModules = import.meta.glob("../assets/Images Products/*", {
+  eager: true,
+  query: "?url",
+  import: "default",
+}) as Record<string, string>;
+
+const resolveImage = (imgSrc: string) => {
+  if (!imgSrc) return "";
+
+  if (imgSrc.startsWith("http")) return imgSrc;
+
+  const fileName = imgSrc.split("/").pop();
+  return imageModules[`../assets/Images Products/${fileName}`] || "";
+};
 
 function getColorName(color: string) {
   const colors: Record<string, string> = {

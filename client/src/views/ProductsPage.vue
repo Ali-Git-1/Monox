@@ -57,7 +57,6 @@
             </div>
 
             <!-- فیلتر دسته‌بندی -->
-            <!-- فیلتر دسته‌بندی -->
             <div class="filter-section mb-4">
               <h6 class="fw-bold mb-3">دسته‌بندی</h6>
 
@@ -424,13 +423,19 @@ const showFilters = ref(false);
 const selectedBrands = ref<string[]>([]);
 const selectedCategories = ref<string[]>([]);
 
+const imageModules = import.meta.glob("../assets/Images Products/*", {
+  eager: true,
+  query: "?url",
+  import: "default",
+}) as Record<string, string>;
+
 const resolveImage = (imgSrc: string) => {
   if (!imgSrc) return "";
-  if (imgSrc.startsWith("http://") || imgSrc.startsWith("https://")) {
-    return imgSrc;
-  }
+
+  if (imgSrc.startsWith("http")) return imgSrc;
+
   const fileName = imgSrc.split("/").pop();
-  return new URL(`../assets/Images Products/${fileName}`, import.meta.url).href;
+  return imageModules[`../assets/Images Products/${fileName}`] || "";
 };
 
 const currentCategory = computed(() => {
