@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed, onMounted, onBeforeUnmount, watch } from "vue";
+import { ref, computed, onMounted, onBeforeUnmount, watch, nextTick } from "vue";
 import { useRouter } from "vue-router";
 import { useFavoritesStore } from "@/store/favoritesStore";
 import { useUserStore } from "@/store/userStore";
@@ -15,6 +15,7 @@ const favoritesStore = useFavoritesStore();
 const userStore = useUserStore();
 
 const viewport = ref<HTMLDivElement | null>(null);
+let resizeObserver: ResizeObserver | undefined;
 const viewportWidth = ref(0);
 const currentIndex = ref(0);
 
@@ -41,7 +42,7 @@ const trackStyle = computed(() => ({
 
 function updateWidth() {
   if (viewport.value) {
-    viewportWidth.value = viewport.value.clientWidth;
+    viewportWidth.value = viewport.value.getBoundingClientRect().width;
   }
 }
 
@@ -90,13 +91,30 @@ watch(maxIndex, (value) => {
   currentIndex.value = Math.min(currentIndex.value, value);
 });
 
+watch(
+  viewport,
+  async (element) => {
+    resizeObserver?.disconnect();
+
+    if (!element) return;
+
+    await nextTick();
+
+    updateWidth();
+
+    resizeObserver = new ResizeObserver(updateWidth);
+    resizeObserver.observe(element);
+  },
+  { flush: "post" },
+);
+
 onMounted(() => {
-  updateWidth();
   window.addEventListener("resize", updateWidth);
 });
 
 onBeforeUnmount(() => {
   window.removeEventListener("resize", updateWidth);
+  resizeObserver?.disconnect();
 });
 </script>
 

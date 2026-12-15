@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed, onMounted, onBeforeUnmount } from "vue";
+import { ref, computed, onMounted, onBeforeUnmount, watch, nextTick } from "vue";
 import { useRouter } from "vue-router";
 import { getProducts } from "@/api/products";
 import { useFavoritesStore } from "@/store/favoritesStore";
@@ -10,6 +10,7 @@ const products = ref<Product[]>([]);
 const loading = ref(true);
 const viewport = ref<HTMLDivElement | null>(null);
 const viewportWidth = ref(0);
+let resizeObserver: ResizeObserver | undefined;
 const currentIndex = ref(0);
 
 const favoritesStore = useFavoritesStore();
@@ -39,8 +40,13 @@ const trackStyle = computed(() => ({
   transform: `translateX(${currentIndex.value * (cardWidth.value + gap)}px)`,
 }));
 
-// شمارش معکوس ۲۴ ساعته
+// شمارش معکوس پایدار ۲۴ ساعته
 const remainingSeconds = ref(24 * 60 * 60);
+
+const SALE_END_KEY = "monox-flash-sale-end-time";
+const DAY_IN_MS = 24 * 60 * 60 * 1000;
+
+let saleEndTime = 0;
 
 let countdownInterval: ReturnType<typeof setInterval> | undefined;
 let sliderInterval: ReturnType<typeof setInterval> | undefined;
@@ -53,19 +59,34 @@ const minutes = computed(() =>
 
 const seconds = computed(() => String(remainingSeconds.value % 60).padStart(2, "0"));
 
+function syncCountdown() {
+  const now = Date.now();
+
+  if (!saleEndTime) {
+    const savedEndTime = Number(localStorage.getItem(SALE_END_KEY));
+
+    saleEndTime = savedEndTime > now ? savedEndTime : now + DAY_IN_MS;
+
+    localStorage.setItem(SALE_END_KEY, String(saleEndTime));
+  }
+
+  if (now >= saleEndTime) {
+    saleEndTime = now + DAY_IN_MS;
+    localStorage.setItem(SALE_END_KEY, String(saleEndTime));
+  }
+
+  remainingSeconds.value = Math.max(0, Math.ceil((saleEndTime - now) / 1000));
+}
+
 function startCountdown() {
-  countdownInterval = setInterval(() => {
-    if (remainingSeconds.value > 0) {
-      remainingSeconds.value--;
-    } else {
-      remainingSeconds.value = 24 * 60 * 60;
-    }
-  }, 1000);
+  syncCountdown();
+
+  countdownInterval = setInterval(syncCountdown, 1000);
 }
 
 function updateWidth() {
   if (viewport.value) {
-    viewportWidth.value = viewport.value.clientWidth;
+    viewportWidth.value = viewport.value.getBoundingClientRect().width;
   }
 }
 
@@ -117,7 +138,6 @@ function formatPrice(value: number | string) {
 }
 
 onMounted(async () => {
-  updateWidth();
   window.addEventListener("resize", updateWidth);
 
   try {
@@ -126,6 +146,16 @@ onMounted(async () => {
     console.error("Flash sale products error:", error);
   } finally {
     loading.value = false;
+  }
+
+  await nextTick();
+
+  updateWidth();
+
+  resizeObserver = new ResizeObserver(updateWidth);
+
+  if (viewport.value) {
+    resizeObserver.observe(viewport.value);
   }
 
   startCountdown();
@@ -137,6 +167,7 @@ onBeforeUnmount(() => {
 
   if (countdownInterval) clearInterval(countdownInterval);
   if (sliderInterval) clearInterval(sliderInterval);
+  resizeObserver?.disconnect();
 });
 </script>
 
