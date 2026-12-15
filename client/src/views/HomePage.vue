@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import Categories from "@/components/Categories.vue";
+import ProductShowcase from "@/components/ProductShowcase.vue";
 import Features from "@/components/Features.vue";
 import Footer from "@/components/Footer.vue";
 import Newsletter from "@/components/Newsletter.vue";
 import Slider from "@/components/Slider.vue";
 import SupportButton from "@/components/SupportButton.vue";
+import FlashSale from "@/components/FlashSale.vue";
 </script>
 
 <template>
@@ -12,9 +13,11 @@ import SupportButton from "@/components/SupportButton.vue";
 
   <Slider />
 
-  <Features />
+  <FlashSale />
 
-  <Categories />
+  <ProductShowcase />
+
+  <Features />
 
   <Newsletter />
 
