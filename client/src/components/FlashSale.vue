@@ -214,6 +214,26 @@ onBeforeUnmount(() => {
         </div>
       </div>
 
+      <div class="sale-sign-wrapper">
+        <div class="sale-hanging">
+          <div class="sale-rope"></div>
+          <div class="sale-pin"></div>
+        </div>
+
+        <div class="sale-hanging">
+          <div class="sale-rope"></div>
+          <div class="sale-pin"></div>
+        </div>
+
+        <div class="sale-sign">
+          <span class="sale-spark spark-one">✦</span>
+          <i class="bi bi-lightning-charge-fill"></i>
+          <strong>حراج شد!</strong>
+          <i class="bi bi-lightning-charge-fill"></i>
+          <span class="sale-spark spark-two">✦</span>
+        </div>
+      </div>
+
       <div v-if="loading" class="flash-message">در حال بارگذاری محصولات...</div>
 
       <div v-else-if="saleProducts.length" class="flash-products">
@@ -579,6 +599,159 @@ onBeforeUnmount(() => {
 
   .time-box {
     min-width: 57px;
+  }
+}
+.sale-sign-wrapper {
+  position: relative;
+  width: fit-content;
+  margin: 0 auto 35px;
+  padding-top: 65px;
+  transform-origin: 50% 0;
+  animation: signSwing 3.5s ease-in-out infinite;
+  z-index: 2;
+}
+
+/* طناب‌ها */
+.sale-hanging {
+  position: absolute;
+  top: 0;
+  width: 4px;
+  height: 72px;
+  z-index: -1;
+}
+
+.sale-hanging:first-child {
+  right: 50%;
+  transform: rotate(20deg);
+  transform-origin: top center;
+}
+
+.sale-hanging:nth-child(2) {
+  left: 50%;
+  transform: rotate(-20deg);
+  transform-origin: top center;
+}
+
+.sale-rope {
+  position: absolute;
+  inset: 0;
+  width: 4px;
+  border-radius: 5px;
+  background: linear-gradient(90deg, #70421f, #d8a66a, #80502a);
+  box-shadow: 0 0 3px rgba(0, 0, 0, 0.3);
+}
+
+.sale-pin {
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  width: 11px;
+  height: 11px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff4cf, #bd8738 70%);
+  border: 1px solid #fff0b5;
+}
+
+/* تابلوی چوبی */
+.sale-sign {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-width: 205px;
+  padding: 12px 25px;
+  color: #fff3d4;
+  border: 3px solid #8a4c22;
+  border-radius: 7px;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(65, 29, 10, 0.13) 0px,
+      rgba(65, 29, 10, 0.13) 2px,
+      transparent 2px,
+      transparent 8px
+    ),
+    linear-gradient(135deg, #a96732, #713b1d 55%, #9b592b);
+  box-shadow:
+    0 5px 0 #492512,
+    0 9px 18px rgba(0, 0, 0, 0.3),
+    inset 0 0 8px rgba(255, 220, 160, 0.2);
+}
+
+.sale-sign strong {
+  font-size: 23px;
+  font-weight: 900;
+  white-space: nowrap;
+  text-shadow: 1px 2px 3px #351708;
+}
+
+.sale-sign > i {
+  color: #ffd76b;
+  font-size: 18px;
+  animation: signLightning 0.8s ease-in-out infinite alternate;
+}
+
+.sale-spark {
+  position: absolute;
+  color: #ffe6a0;
+  font-size: 13px;
+  animation: sparkGlow 1.2s ease-in-out infinite alternate;
+}
+
+.spark-one {
+  top: 3px;
+  right: 7px;
+}
+
+.spark-two {
+  bottom: 3px;
+  left: 7px;
+}
+
+@keyframes signSwing {
+  0%,
+  100% {
+    transform: rotate(4deg);
+  }
+
+  50% {
+    transform: rotate(-4deg);
+  }
+}
+
+@keyframes signLightning {
+  to {
+    opacity: 0.6;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes sparkGlow {
+  to {
+    opacity: 0.5;
+    transform: scale(1.2);
+  }
+}
+
+@media (max-width: 576px) {
+  .sale-sign-wrapper {
+    padding-top: 55px;
+    margin-bottom: 30px;
+  }
+
+  .sale-hanging {
+    height: 62px;
+  }
+
+  .sale-sign {
+    min-width: 185px;
+    padding: 10px 20px;
+  }
+
+  .sale-sign strong {
+    font-size: 21px;
   }
 }
 </style>
