@@ -6,6 +6,7 @@ import Newsletter from "@/components/Newsletter.vue";
 import Slider from "@/components/Slider.vue";
 import SupportButton from "@/components/SupportButton.vue";
 import FlashSale from "@/components/FlashSale.vue";
+import BodyCategories from "@/components/BodyCategories.vue";
 </script>
 
 <template>
@@ -14,6 +15,8 @@ import FlashSale from "@/components/FlashSale.vue";
   <Slider />
 
   <FlashSale />
+
+  <BodyCategories />
 
   <ProductShowcase />
 
