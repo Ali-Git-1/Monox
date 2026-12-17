@@ -8,11 +8,9 @@ const products = ref<Product[]>([]);
 const loading = ref(true);
 const error = ref("");
 
-const saleProducts = computed(() => products.value.filter((product) => product.discount > 0));
+const newProducts = computed(() => [...products.value].sort((a, b) => b.id - a.id));
 
-const specialDiscountProducts = computed(() =>
-  products.value.filter((product) => product.discount >= 20),
-);
+const popularProducts = computed(() => [...products.value].sort((a, b) => b.id - a.id));
 
 const shirtProducts = computed(() => products.value.filter((product) => product.type === "پیراهن"));
 
@@ -41,9 +39,9 @@ onMounted(async () => {
     </div>
 
     <template v-else>
-      <ProductSlider title="محصولات حراج" :products="saleProducts" />
+      <ProductSlider title="محصولات جدید" :products="newProducts" />
 
-      <ProductSlider title="تخفیف‌های ویژه" :products="specialDiscountProducts" />
+      <ProductSlider title="محبوب‌ترین محصولات" :products="popularProducts" />
 
       <ProductSlider title="پیراهن مردانه" :products="shirtProducts" />
 
