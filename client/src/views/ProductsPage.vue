@@ -466,10 +466,20 @@ const searchQuery = computed(() => {
   return route.query.q?.toString().trim().toLowerCase() || "";
 });
 
+const selectedBrand = computed(() => {
+  return route.query.brand?.toString() || "";
+});
+
 const filteredProducts = computed(() => {
   let result: Product[] = [...products.value];
 
   const category = currentCategory.value;
+
+  if (selectedBrand.value) {
+    result = result.filter(
+      (product) => product.brand?.toLowerCase() === selectedBrand.value.toLowerCase(),
+    );
+  }
 
   if (category) {
     if (category === "upper-body" || category === "bottom-body") {

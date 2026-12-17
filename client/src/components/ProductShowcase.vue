@@ -3,6 +3,7 @@ import { ref, computed, onMounted } from "vue";
 import { getProducts } from "@/api/products";
 import type { Product } from "@/types/product";
 import ProductSlider from "./ProductSlider.vue";
+import BrandShowcase from "./BrandShowcase.vue";
 
 const products = ref<Product[]>([]);
 const loading = ref(true);
@@ -41,7 +42,7 @@ onMounted(async () => {
     <template v-else>
       <ProductSlider title="محصولات جدید" :products="newProducts" />
 
-      <ProductSlider title="محبوب‌ترین محصولات" :products="popularProducts" />
+      <BrandShowcase />
 
       <ProductSlider title="پیراهن مردانه" :products="shirtProducts" />
 
