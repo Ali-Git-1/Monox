@@ -1,11 +1,19 @@
 <script setup lang="ts">
+import { useRouter } from "vue-router";
+
 import topwear from "@/assets/images/topwear.webp";
 import bottomwear from "@/assets/images/bottomwear.webp";
+
+const router = useRouter();
+
+function goToCategory(category: "upper-body" | "bottom-body") {
+  router.push(`/products/${category}`);
+}
 </script>
 
 <template>
   <section class="body-categories">
-    <div class="category-card">
+    <div class="category-card" @click="goToCategory('upper-body')">
       <img :src="topwear" alt="لباس‌های بالاتنه" />
       <div class="category-overlay">
         <span>استایل مردانه</span>
@@ -13,7 +21,7 @@ import bottomwear from "@/assets/images/bottomwear.webp";
       </div>
     </div>
 
-    <div class="category-card">
+    <div class="category-card" @click="goToCategory('bottom-body')">
       <img :src="bottomwear" alt="لباس‌های پایین‌تنه" />
       <div class="category-overlay">
         <span>استایل مردانه</span>
