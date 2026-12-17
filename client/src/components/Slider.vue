@@ -130,20 +130,13 @@ onUnmounted(() => {
 <style scoped>
 .slider {
   position: relative;
-
-  width: 70%;
-
-  height: 500px;
-
-  margin: 30px auto;
-
+  width: 100%;
+  height: 690px;
+  margin: 15px auto;
   overflow: hidden;
-
   border-radius: 10px;
-
   touch-action: pan-y;
-  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
-  transform: rotate(-1deg);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
   cursor: pointer;
   user-select: none;
 }
