@@ -10,10 +10,12 @@ const brands = [
 ];
 
 function selectBrand(brand: string) {
-  router.push({
+  const routeData = router.resolve({
     path: "/products/search",
     query: { brand },
   });
+
+  window.open(routeData.href, "_blank");
 }
 </script>
 

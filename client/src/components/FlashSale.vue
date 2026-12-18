@@ -255,7 +255,12 @@ onBeforeUnmount(() => {
               class="product-slide"
               :style="{ width: `${cardWidth}px` }"
             >
-              <router-link :to="`/product/${product.id}`" class="flash-card">
+              <a
+                :href="router.resolve(`/product/${product.id}`).href"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flash-card"
+              >
                 <div class="flash-image">
                   <img :src="resolveImage(product.image)" :alt="product.name" />
 
@@ -285,7 +290,7 @@ onBeforeUnmount(() => {
                     تومان
                   </strong>
                 </div>
-              </router-link>
+              </a>
             </div>
           </div>
         </div>

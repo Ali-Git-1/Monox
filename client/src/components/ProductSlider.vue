@@ -152,8 +152,10 @@ onBeforeUnmount(() => {
           class="product-slide"
           :style="{ width: `${cardWidth}px` }"
         >
-          <router-link
-            :to="`/product/${product.id}`"
+          <a
+            :href="router.resolve(`/product/${product.id}`).href"
+            target="_blank"
+            rel="noopener noreferrer"
             class="product-card h-100 d-flex flex-column text-decoration-none text-dark"
           >
             <div class="product-image">
@@ -198,7 +200,7 @@ onBeforeUnmount(() => {
                 <div v-else class="fw-bold mt-1">{{ formatPrice(product.price) }} تومان</div>
               </div>
             </div>
-          </router-link>
+          </a>
         </div>
       </div>
     </div>

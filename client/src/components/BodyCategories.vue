@@ -7,7 +7,8 @@ import bottomwear from "@/assets/images/bottomwear.webp";
 const router = useRouter();
 
 function goToCategory(category: "upper-body" | "bottom-body") {
-  router.push(`/products/${category}`);
+  const routeData = router.resolve(`/products/${category}`);
+  window.open(routeData.href, "_blank");
 }
 </script>
 
